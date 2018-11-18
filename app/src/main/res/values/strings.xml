@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">HectocSolver</string>
+    <string name="KeyInDescription">HectocValueInput</string>
 </resources>

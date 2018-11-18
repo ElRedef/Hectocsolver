@@ -103,7 +103,7 @@ public class PinEntryEditText extends android.support.v7.widget.AppCompatEditTex
         int startX = getPaddingLeft(); //hier beginnt das aktuelle Rechteck. Hier wird der Startwert geladen
         int bottom = getHeight() - getPaddingBottom(); //Unterseite
         float textSize = getPaint().getTextSize(); //Größe des Textes
-        int top = bottom -(int) textSize+ 1 * (int) mLineSpacing; //Oberkante der Rechtecke
+        int top = bottom -(int) textSize+ (int) mLineSpacing; //Oberkante der Rechtecke
 
         //Text Width
         Editable text = getText();
@@ -114,7 +114,7 @@ public class PinEntryEditText extends android.support.v7.widget.AppCompatEditTex
         //Fuer jedes Rechteck
         for (int i = 0; i < mNumChars; i++) {
             updateColors(i == textLength); //welche Farbe soll es denn haben?
-            //canvas.drawRoundRect(startX,top,startX + mCharSize,bottom,20,20,mRectPaint); //Rechteck zeichnen
+            canvas.drawRoundRect(startX,top,startX + mCharSize,bottom,20,20,mRectPaint); //Rechteck zeichnen
 
             if (getText().length() > i) { //wenn es eines der Rechteck ist das bereits Text enthaelt
                 float middle = startX + mCharSize / 2;
