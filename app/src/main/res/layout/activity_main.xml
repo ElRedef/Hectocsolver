@@ -35,7 +35,8 @@
         android:id="@+id/rvSolutions"
         android:layout_width="327dp"
         android:layout_height="340dp"
-        tools:layout_editor_absoluteX="29dp"
-        tools:layout_editor_absoluteY="155dp" />
+        android:layout_marginBottom="8dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        tools:layout_editor_absoluteX="29dp" />
 
 </android.support.constraint.ConstraintLayout>
