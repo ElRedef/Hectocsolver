@@ -36,11 +36,19 @@ public class MainActivity extends AppCompatActivity {
 
             @Override
             public void afterTextChanged(Editable s) {
-                if (s.toString().equals("123456")) {
-                    Toast.makeText(MainActivity.this, "Success", Toast.LENGTH_SHORT).show();
-                } else if (s.length() == "123456".length()) {
-                    Toast.makeText(MainActivity.this, "Incorrect", Toast.LENGTH_SHORT).show();
-                    //txtPinEntry.setText(null);
+                if (s.length() == 6) {
+                    Toast.makeText(MainActivity.this, "Searching for Solution", Toast.LENGTH_SHORT).show();
+                    Solution.setProblem("lalala");
+
+                    solutions = Solution.getSolutions();
+
+                    RecyclerView rvSolutions = (RecyclerView) findViewById(R.id.rvSolutions);
+
+                    //Adapter generieren und Daten übergeben
+                    SolutionsAdapter adapter = new SolutionsAdapter(solutions);
+                    //Adapter übergeben
+                    rvSolutions.setAdapter(adapter);
+
                 }
             }
         });
@@ -49,12 +57,14 @@ public class MainActivity extends AppCompatActivity {
         RecyclerView rvSolutions = (RecyclerView) findViewById(R.id.rvSolutions);
 
         // Solutions initialisieren
-        ArrayList<Solution> solutions = new ArrayList<Solution>();
+        /*ArrayList<Solution> solutions = new ArrayList<Solution>();
         for (int i = 1; i <= 3; i++) {
             solutions.add(new Solution("a+b+c+2xd " ));
         }
         solutions.add( new Solution("a+b"));
-        solutions.add( new Solution("1+(2+3+4)*(5+6)"));
+        solutions.add( new Solution("1+(2+3+4)*(5+6)"));*/
+
+        solutions = Solution.getSolutions();
 
 
         //Adapter generieren und Daten übergeben
