@@ -1,9 +1,12 @@
+package toc.hec.hectocsolver;
+
+
 import java.text.*;
 import java.util.*;
 
 
 
-public class formula{
+public class Formula{
 
     private List<String> f; //die Fermel die geloest werden
     private double result;

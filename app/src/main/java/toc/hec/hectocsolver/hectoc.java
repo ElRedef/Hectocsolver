@@ -1,6 +1,8 @@
+package toc.hec.hectocsolver;
+
 import java.text.*;
 import java.util.*;
-import formula;
+
 
 class Hectoc{
 
@@ -43,7 +45,7 @@ class Hectoc{
 
    private int  solveProposal(List<String> a,List<String> s, Double[] ret_val){
         List<String> f = new ArrayList();
-        formula form = new formula();
+        Formula form = new Formula();
 
         f.add(a.get(0));
         f.add(s.get(0));
