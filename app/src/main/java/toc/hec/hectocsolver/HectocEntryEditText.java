@@ -7,7 +7,7 @@ import android.text.Editable;
 import android.util.AttributeSet;
 
 
-public class PinEntryEditText extends android.support.v7.widget.AppCompatEditText {
+public class HectocEntryEditText extends android.support.v7.widget.AppCompatEditText {
 
     public static final String XML_NAMESPACE_ANDROID = "http://schemas.android.com/apk/res/android";
 
@@ -30,16 +30,16 @@ public class PinEntryEditText extends android.support.v7.widget.AppCompatEditTex
     private int colorRectSelectedNext;
 
 
-    public PinEntryEditText(Context context) {
+    public HectocEntryEditText(Context context) {
         super(context);
     }
 
-    public PinEntryEditText(Context context, AttributeSet attrs) {
+    public HectocEntryEditText(Context context, AttributeSet attrs) {
         super(context, attrs);
         init(context, attrs);
     }
 
-    public PinEntryEditText(Context context, AttributeSet attrs, int defStyleAttr) {
+    public HectocEntryEditText(Context context, AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
         init(context, attrs);
     }

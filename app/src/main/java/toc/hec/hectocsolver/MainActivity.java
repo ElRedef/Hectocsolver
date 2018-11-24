@@ -23,7 +23,7 @@ public class MainActivity extends AppCompatActivity {
 
 
 
-        final PinEntryEditText txtPinEntry =  findViewById(R.id.NumberInput);
+        final HectocEntryEditText txtPinEntry =  findViewById(R.id.NumberInput);
         txtPinEntry.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
@@ -61,7 +61,7 @@ public class MainActivity extends AppCompatActivity {
                     solutions = myHecToc.getSolutions();
 
                     //Anzeigen
-                    RecyclerView rvSolutions = (RecyclerView) findViewById(R.id.rvSolutions);
+                    RecyclerView rvSolutions =  findViewById(R.id.rvSolutions);
                     SolutionsAdapter adapter = new SolutionsAdapter(solutions);
                     rvSolutions.setAdapter(adapter);
 
@@ -70,7 +70,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         //Recyvlerview im Layout finden
-        RecyclerView rvSolutions = (RecyclerView) findViewById(R.id.rvSolutions);
+        RecyclerView rvSolutions =  findViewById(R.id.rvSolutions);
 
         // Solutions initialisieren
         ArrayList<Solution> solutions = new ArrayList<Solution>();
