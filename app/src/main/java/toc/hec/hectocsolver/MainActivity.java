@@ -50,13 +50,13 @@ public class MainActivity extends AppCompatActivity {
                     String s4 = String.valueOf(s.charAt(3));
                     String s5 = String.valueOf(s.charAt(4));
                     String s6 = String.valueOf(s.charAt(5));
-                   List<String> problem = Arrays.asList(s1,s2,s3,s4,s5,s6);
+                    List<String> problem = Arrays.asList(s1,s2,s3,s4,s5,s6);
 
 
 
                     //Loesen
                     Hectoc myHecToc = new Hectoc();
-                    ArrayList<Solution> solutions = new ArrayList<Solution>();
+                    ArrayList<Solution> solutions = new ArrayList<>();
                     int nrOfSolutions = myHecToc.solve(problem);
                     solutions = myHecToc.getSolutions();
 
