@@ -1,0 +1,111 @@
+import java.text.*;
+import java.util.*;
+import formula;
+
+class Hectoc{
+
+    private ArrayList<Solution> solutions = new ArrayList<Solution>();
+    private List<String> signs = Arrays.asList( "", "+","-","*","/"); //Diese zeichen werden interiert
+
+    public int solve_old(List<String> form)
+    {
+        solutions.clear();
+
+        for (int i = 1; i <= 3; i++) {
+            solutions.add(new Solution("a+b+c+2xd " ));
+        }
+        solutions.add( new Solution("a+b"));
+        solutions.add( new Solution("1+(2+3+4)*(5+6)"));
+
+        return solutions.size();
+    }
+
+
+   public ArrayList<Solution> getSolutions(){
+       return solutions;
+   }
+
+
+   private String formatProposal(List<String> a,List<String> s){
+ 
+        String out = new String();
+
+        for(int i =0;i<5;i++){
+            out = out + a.get(i);
+            if(s.get(i)!=""){
+                out = out +" " +s.get(i)+ " ";
+            }
+        }
+        out = out + a.get(5);
+        return out;
+    }
+
+
+   private int  solveProposal(List<String> a,List<String> s, Double[] ret_val){
+        List<String> f = new ArrayList();
+        formula form = new formula();
+
+        f.add(a.get(0));
+        f.add(s.get(0));
+        
+        f.add(a.get(1));
+        f.add(s.get(1));
+        
+        f.add(a.get(2));
+        f.add(s.get(2));
+
+        f.add(a.get(3));
+        f.add(s.get(3));
+
+        f.add(a.get(4));
+        f.add(s.get(4));
+
+        f.add(a.get(5));
+
+        form.set_formula(f);
+        int ret = form.solve();
+
+        if (ret ==0){
+            ret_val[0] = form.get_result();
+            return 0;
+        }
+        else{
+            return ret;
+        }
+   }
+
+
+   public int solve(List<String> problem){
+       solutions.clear();
+       Double ret_val[] = new Double[1];
+ 
+       List<String> proposal = Arrays.asList( "", "","","","");
+ 
+        for(String s0: signs){
+            proposal.set(0, s0);
+            for(String s1: signs){
+                proposal.set(1, s1);
+                for(String s2: signs){
+                    proposal.set(2, s2);
+                    for(String s3: signs){
+                        proposal.set(3, s3);
+                        for(String s4: signs){
+                            proposal.set(4, s4);
+                            int ret = solveProposal(problem, proposal,ret_val);
+                            if(ret == 0){
+                                if (ret_val[0]==100.0){
+                                    String s = formatProposal(problem, proposal);
+                                    solutions.add( new Solution(s));
+                                    //System.out.println(s);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+       return solutions.size();
+   }
+
+
+}
