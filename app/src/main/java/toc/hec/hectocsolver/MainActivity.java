@@ -13,7 +13,9 @@ import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
 
-    ArrayList<Solution> solutions;
+    private ArrayList<Solution> solutions;
+    private RecyclerView rvSolutions;
+    private SolutionsAdapter adapter;
 
 
     @Override
@@ -22,9 +24,8 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
 
-
-        final HectocEntryEditText txtPinEntry =  findViewById(R.id.NumberInput);
-        txtPinEntry.addTextChangedListener(new TextWatcher() {
+        final HectocEntryEditText txtHectocEntry =  findViewById(R.id.NumberInput);
+        txtHectocEntry.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
 
@@ -37,50 +38,56 @@ public class MainActivity extends AppCompatActivity {
 
             @Override
             public void afterTextChanged(Editable s) {
-                if (s.length() == 6) {
-                    //Text (Toast) ausgeben
-                    String text = "Searching Solution for ";
-                    text = text + s;
-                    Toast.makeText(MainActivity.this, text, Toast.LENGTH_SHORT).show();
-
-                    //Array aus Text generieren
-                    String s1 = String.valueOf(s.charAt(0));
-                    String s2 = String.valueOf(s.charAt(1));
-                    String s3 = String.valueOf(s.charAt(2));
-                    String s4 = String.valueOf(s.charAt(3));
-                    String s5 = String.valueOf(s.charAt(4));
-                    String s6 = String.valueOf(s.charAt(5));
-                    List<String> problem = Arrays.asList(s1,s2,s3,s4,s5,s6);
-
-
-
-                    //Loesen
-                    Hectoc myHecToc = new Hectoc();
-                    ArrayList<Solution> solutions = new ArrayList<>();
-                    int nrOfSolutions = myHecToc.solve(problem);
-                    solutions = myHecToc.getSolutions();
-
-                    //Anzeigen
-                    RecyclerView rvSolutions =  findViewById(R.id.rvSolutions);
-                    SolutionsAdapter adapter = new SolutionsAdapter(solutions);
-                    rvSolutions.setAdapter(adapter);
-
-                }
+                solveHectoc(s);
             }
         });
 
         //Recyvlerview im Layout finden
-        RecyclerView rvSolutions =  findViewById(R.id.rvSolutions);
+        rvSolutions =  findViewById(R.id.rvSolutions);
 
         // Solutions initialisieren
-        ArrayList<Solution> solutions = new ArrayList<Solution>();
+        solutions = new ArrayList<Solution>();
 
         //Adapter generieren und Daten übergeben
-        SolutionsAdapter adapter = new SolutionsAdapter(solutions);
+        adapter = new SolutionsAdapter(solutions);
+
         //Adapter übergeben
         rvSolutions.setAdapter(adapter);
         rvSolutions.setLayoutManager(new LinearLayoutManager(this));
 
 
+
    }//on create
+
+    private void solveHectoc(Editable s) {
+        final HectocEntryEditText txtHectocEntry =  findViewById(R.id.NumberInput);
+
+        if (s.length() == 6) {
+            //Text (Toast) ausgeben
+            String text = "Searching Solution for ";
+            text = text + s;
+            Toast.makeText(MainActivity.this, text, Toast.LENGTH_SHORT).show();
+
+            //Array aus Text generieren
+            String s1 = String.valueOf(s.charAt(0));
+            String s2 = String.valueOf(s.charAt(1));
+            String s3 = String.valueOf(s.charAt(2));
+            String s4 = String.valueOf(s.charAt(3));
+            String s5 = String.valueOf(s.charAt(4));
+            String s6 = String.valueOf(s.charAt(5));
+            List<String> problem = Arrays.asList(s1,s2,s3,s4,s5,s6);
+
+
+
+            //Loesen
+            Hectoc myHecToc = new Hectoc();
+            int nrOfSolutions = myHecToc.solve(problem);
+            solutions = myHecToc.getSolutions();
+
+            //Anzeigen
+            adapter.updateSolutions(solutions);
+
+
+        }
+    }
 }

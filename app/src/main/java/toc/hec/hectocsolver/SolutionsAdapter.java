@@ -14,8 +14,7 @@ import java.util.List;
 
 // Create the basic adapter extending from RecyclerView.Adapter
 // Note that we specify the custom ViewHolder which gives us access to our views
-public  class SolutionsAdapter extends
-        RecyclerView.Adapter<SolutionsAdapter.ViewHolder> {
+public class SolutionsAdapter extends RecyclerView.Adapter<SolutionsAdapter.ViewHolder> {
 
     // Provide a direct reference to each of the views within a data item
     // Used to cache the views within the item layout for fast access
@@ -44,6 +43,9 @@ public  class SolutionsAdapter extends
     public SolutionsAdapter(List<Solution> solutions) {
         mSolutions = solutions;
     }
+
+
+
 
     // Usually involves inflating a layout from XML and returning the holder
     @Override
@@ -75,6 +77,12 @@ public  class SolutionsAdapter extends
     @Override
     public int getItemCount() {
         return mSolutions.size();
+    }
+
+    public void updateSolutions(List<Solution> solutions) {
+        mSolutions.clear();
+        mSolutions = solutions;
+        notifyDataSetChanged();
     }
 
 
