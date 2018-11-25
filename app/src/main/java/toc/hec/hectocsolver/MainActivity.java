@@ -38,7 +38,7 @@ public class MainActivity extends AppCompatActivity {
 
             @Override
             public void afterTextChanged(Editable s) {
-                solveHectoc(s);
+                solveHectoc();
             }
         });
 
@@ -46,7 +46,7 @@ public class MainActivity extends AppCompatActivity {
         rvSolutions =  findViewById(R.id.rvSolutions);
 
         // Solutions initialisieren
-        solutions = new ArrayList<Solution>();
+        solutions = new ArrayList<>();
 
         //Adapter generieren und Daten übergeben
         adapter = new SolutionsAdapter(solutions);
@@ -59,15 +59,11 @@ public class MainActivity extends AppCompatActivity {
 
    }//on create
 
-    private void solveHectoc(Editable s) {
+    private void solveHectoc() {
         final HectocEntryEditText txtHectocEntry =  findViewById(R.id.NumberInput);
+        Editable s = txtHectocEntry.getText();
 
         if (s.length() == 6) {
-            //Text (Toast) ausgeben
-            String text = "Searching Solution for ";
-            text = text + s;
-            Toast.makeText(MainActivity.this, text, Toast.LENGTH_SHORT).show();
-
             //Array aus Text generieren
             String s1 = String.valueOf(s.charAt(0));
             String s2 = String.valueOf(s.charAt(1));
@@ -77,8 +73,6 @@ public class MainActivity extends AppCompatActivity {
             String s6 = String.valueOf(s.charAt(5));
             List<String> problem = Arrays.asList(s1,s2,s3,s4,s5,s6);
 
-
-
             //Loesen
             Hectoc myHecToc = new Hectoc();
             int nrOfSolutions = myHecToc.solve(problem);
@@ -87,7 +81,12 @@ public class MainActivity extends AppCompatActivity {
             //Anzeigen
             adapter.updateSolutions(solutions);
 
-
+            //Text (Toast) ausgeben
+            String text = "";
+            text = text + String.valueOf(nrOfSolutions);
+            text = text + " solutions found for ";
+            text = text + s;
+            Toast.makeText(MainActivity.this, text, Toast.LENGTH_SHORT).show();
         }
     }
 }
