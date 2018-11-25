@@ -21,7 +21,8 @@ public class SolutionsAdapter extends RecyclerView.Adapter<SolutionsAdapter.View
     public class ViewHolder extends RecyclerView.ViewHolder {
         // Your holder should contain a member variable
         // for any view that will be set as you render a row
-        public TextView nameTextView;
+        public TextView solutionNameTextView;
+        public TextView solutionNrTextView;
 
 
         // We also create a constructor that accepts the entire item row
@@ -31,7 +32,8 @@ public class SolutionsAdapter extends RecyclerView.Adapter<SolutionsAdapter.View
             // to access the context from any ViewHolder instance.
             super(itemView);
 
-            nameTextView = (TextView) itemView.findViewById(R.id.solution_name);
+            solutionNameTextView = (TextView) itemView.findViewById(R.id.solution_name);
+            solutionNrTextView = (TextView) itemView.findViewById(R.id.solutionNumber);
 
         }
     }
@@ -68,8 +70,11 @@ public class SolutionsAdapter extends RecyclerView.Adapter<SolutionsAdapter.View
         Solution solution = mSolutions.get(position);
 
         // Set item views based on your views and data model
-        TextView textView = viewHolder.nameTextView;
-        textView.setText(solution.getName());
+        TextView solutionNameTextView = viewHolder.solutionNameTextView;
+        solutionNameTextView.setText(solution.getName());
+
+        TextView solutionNrTextView = viewHolder.solutionNrTextView;
+        solutionNrTextView.setText(String.valueOf(position+1));
 
     }
 
