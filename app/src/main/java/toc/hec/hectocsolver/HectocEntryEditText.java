@@ -101,8 +101,10 @@ public class HectocEntryEditText extends android.support.v7.widget.AppCompatEdit
 
         //Eckpunkte des Rechtecks berechnen
         int startX = getPaddingLeft(); //hier beginnt das aktuelle Rechteck. Hier wird der Startwert geladen
-        int bottom = getHeight() - getPaddingBottom(); //Unterseite
+        int height = getHeight();
         float textSize = getPaint().getTextSize(); //Größe des Textes
+
+        int bottom = height - getPaddingBottom(); //Unterseite
         int top = bottom -(int) textSize+ (int) mLineSpacing; //Oberkante der Rechtecke
 
         //Text Width
