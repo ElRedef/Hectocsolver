@@ -22,7 +22,7 @@
 
             <TextView
                 android:id="@+id/Heading"
-                android:layout_width="271dp"
+                android:layout_width="312dp"
                 android:layout_height="wrap_content"
                 android:padding="1dp"
                 android:text="Solution:"
@@ -33,10 +33,14 @@
 
             <TextView
                 android:id="@+id/solutionNumber"
-                android:layout_width="52dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="TextView"
-                tools:text="5/12" />
+                android:padding="1dp"
+                android:textAlignment="viewEnd"
+                android:textAppearance="@style/TextAppearance.AppCompat"
+                android:textColor="@color/numberInput_Text"
+                android:textStyle="bold"
+                tools:text="05/12" />
         </LinearLayout>
 
         <TextView

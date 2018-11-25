@@ -74,7 +74,10 @@ public class SolutionsAdapter extends RecyclerView.Adapter<SolutionsAdapter.View
         solutionNameTextView.setText(solution.getName());
 
         TextView solutionNrTextView = viewHolder.solutionNrTextView;
-        solutionNrTextView.setText(String.valueOf(position+1));
+        String text = String.valueOf(position+1);
+        text += " / ";
+        text += String.valueOf(mSolutions.size());
+        solutionNrTextView.setText(text);
 
     }
 
