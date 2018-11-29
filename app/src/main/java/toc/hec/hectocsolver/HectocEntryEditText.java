@@ -89,6 +89,17 @@ public class HectocEntryEditText extends android.support.v7.widget.AppCompatEdit
     }
 
 
+    /*@Override
+    protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+        //https://medium.com/@quiro91/custom-view-mastering-onmeasure-a0a0bb11784d
+        super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+        int size = 0;
+        int width = getMeasuredWidth();
+        int height = getMeasuredHeight();
+
+        setMeasuredDimension(width, height);
+    }*/
+
 
     @Override
     protected void onDraw(Canvas canvas) {
@@ -102,7 +113,7 @@ public class HectocEntryEditText extends android.support.v7.widget.AppCompatEdit
         //Eckpunkte des Rechtecks berechnen
         int startX = getPaddingLeft(); //hier beginnt das aktuelle Rechteck. Hier wird der Startwert geladen
         int height = getHeight();
-        float textSize = getPaint().getTextSize(); //Größe des Textes
+        float textSize = getPaint().getTextSize(); //Groe�e des Textes
 
         int bottom = height - getPaddingBottom(); //Unterseite
         int top = bottom -(int) textSize+ (int) mLineSpacing; //Oberkante der Rechtecke
