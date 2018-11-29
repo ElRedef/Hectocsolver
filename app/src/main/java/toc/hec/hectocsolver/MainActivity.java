@@ -1,11 +1,14 @@
 package toc.hec.hectocsolver;
 
+import android.app.Activity;
 import android.os.Bundle;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.LinearLayoutManager;
 import android.support.v7.widget.RecyclerView;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.view.View;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.Toast;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -59,11 +62,25 @@ public class MainActivity extends AppCompatActivity {
 
    }//on create
 
+    public static void hideKeyboard(Activity activity) {
+        InputMethodManager imm = (InputMethodManager) activity.getSystemService(Activity.INPUT_METHOD_SERVICE);
+        //Find the currently focused view, so we can grab the correct window token from it.
+        View view = activity.getCurrentFocus();
+        //If no view currently has focus, create a new one, just so we can grab a window token from it
+        if (view == null) {
+            view = new View(activity);
+        }
+        imm.hideSoftInputFromWindow(view.getWindowToken(), 0);
+    }
+
     private void solveHectoc() {
         final HectocEntryEditText txtHectocEntry =  findViewById(R.id.NumberInput);
         Editable s = txtHectocEntry.getText();
 
         if (s.length() == 6) {
+            //Keyboard schliessen
+            hideKeyboard(this);
+
             //Array aus Text generieren
             String s1 = String.valueOf(s.charAt(0));
             String s2 = String.valueOf(s.charAt(1));
