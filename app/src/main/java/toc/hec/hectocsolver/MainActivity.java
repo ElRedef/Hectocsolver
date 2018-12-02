@@ -9,6 +9,7 @@ import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
+import android.widget.ProgressBar;
 import android.widget.Toast;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -19,6 +20,7 @@ public class MainActivity extends AppCompatActivity {
     private ArrayList<Solution> solutions;
     private RecyclerView rvSolutions;
     private SolutionsAdapter adapter;
+    private ProgressBar progressBar;
 
 
     @Override
@@ -48,6 +50,9 @@ public class MainActivity extends AppCompatActivity {
         //Recyvlerview im Layout finden
         rvSolutions =  findViewById(R.id.rvSolutions);
 
+        //ProgressBar im Layout finden
+        progressBar = findViewById(R.id.progress);
+
         // Solutions initialisieren
         solutions = new ArrayList<>();
 
@@ -73,7 +78,7 @@ public class MainActivity extends AppCompatActivity {
         imm.hideSoftInputFromWindow(view.getWindowToken(), 0);
     }
 
-    
+
     private void solveHectoc() {
         final HectocEntryEditText txtHectocEntry =  findViewById(R.id.NumberInput);
         final Editable s = txtHectocEntry.getText();
@@ -100,6 +105,22 @@ public class MainActivity extends AppCompatActivity {
                     Hectoc myHecToc = new Hectoc();
                     final int nrOfSolutions = myHecToc.solve(problem);
                     solutions = myHecToc.getSolutions();
+
+
+                    for(int i = 0; i< 10; i++) {
+                        try {
+                            Thread.sleep(500);
+                        } catch (InterruptedException e) {}
+
+                        final int j = i+1;
+
+                        progressBar.post(new Runnable() {
+                            public void run() {
+                                progressBar.setProgress(j*10);
+                            }//run*/
+                        });
+                    }
+
 
                     rvSolutions.post(new Runnable() {
                         public void run() {
