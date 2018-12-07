@@ -7,3 +7,4 @@
         android:summary="Turn this on or off"
         android:title="Settings option" />
 </PreferenceScreen>
+

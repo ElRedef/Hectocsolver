@@ -7,6 +7,7 @@ import android.preference.Preference;
 import android.preference.PreferenceActivity;
 
 public class SettingsActivity extends PreferenceActivity {
+    public static final String KEY_PREF_EXAMPLE_SWITCH = "example_switch";
 
 
         @Override
@@ -14,6 +15,7 @@ public class SettingsActivity extends PreferenceActivity {
         {
             super.onCreate(savedInstanceState);
             getFragmentManager().beginTransaction().replace(android.R.id.content, new SettingsFragment()).commit();
+
         }
 
 
