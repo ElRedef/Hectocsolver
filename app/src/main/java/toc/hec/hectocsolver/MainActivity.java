@@ -51,7 +51,15 @@ public class MainActivity extends AppCompatActivity {
 
             @Override
             public void afterTextChanged(Editable s) {
-                solveHectoc();
+                if (s.length() == 6) {
+                    solveHectoc();
+                }
+                else{
+                    progressBar.setProgress(0);
+                    solutions.clear();
+                    adapter.updateSolutions(solutions);
+                }
+
             }
         });
 
@@ -115,58 +123,56 @@ public class MainActivity extends AppCompatActivity {
         //Keyboard schliessen
         hideKeyboard(this);
 
-        if (s.length() == 6) {
+        //Worker Thread anlegen und starten
+        new Thread(new Runnable() {
+            public void run() {
 
-            //Worker Thread an�egen und starten
-            new Thread(new Runnable() {
+            //Array aus Text generieren
+            String s1 = String.valueOf(s.charAt(0));
+            String s2 = String.valueOf(s.charAt(1));
+            String s3 = String.valueOf(s.charAt(2));
+            String s4 = String.valueOf(s.charAt(3));
+            String s5 = String.valueOf(s.charAt(4));
+            String s6 = String.valueOf(s.charAt(5));
+            List<String> problem = Arrays.asList(s1,s2,s3,s4,s5,s6);
+
+            //Loesen
+            Hectoc myHecToc = new Hectoc();
+            final int nrOfSolutions = myHecToc.solve(problem);
+            solutions = myHecToc.getSolutions();
+
+
+            for(int i = 0; i< 10; i++) {
+                try {
+                    Thread.sleep(50);
+                } catch (InterruptedException e) {}
+
+                final int j = i+1;
+
+                progressBar.post(new Runnable() {
+                    public void run() {
+                        progressBar.setProgress(j*10);
+                    }//run*/
+                });
+            }
+
+
+            rvSolutions.post(new Runnable() {
                 public void run() {
+                    ///Text (Toast) ausgeben
+                    String text = "";
+                    text = text + String.valueOf(nrOfSolutions);
+                    text = text + " solutions found for ";
+                    text = text + s;
+                    Toast.makeText(MainActivity.this, text, Toast.LENGTH_SHORT).show();
 
-                    //Array aus Text generieren
-                    String s1 = String.valueOf(s.charAt(0));
-                    String s2 = String.valueOf(s.charAt(1));
-                    String s3 = String.valueOf(s.charAt(2));
-                    String s4 = String.valueOf(s.charAt(3));
-                    String s5 = String.valueOf(s.charAt(4));
-                    String s6 = String.valueOf(s.charAt(5));
-                    List<String> problem = Arrays.asList(s1,s2,s3,s4,s5,s6);
+                    //Anzeigen
+                    adapter.updateSolutions(solutions);
+                }//run*/
+            });
+        }//run
+    }).start();
 
-                    //Loesen
-                    Hectoc myHecToc = new Hectoc();
-                    final int nrOfSolutions = myHecToc.solve(problem);
-                    solutions = myHecToc.getSolutions();
-
-
-                    for(int i = 0; i< 10; i++) {
-                        try {
-                            Thread.sleep(50);
-                        } catch (InterruptedException e) {}
-
-                        final int j = i+1;
-
-                        progressBar.post(new Runnable() {
-                            public void run() {
-                                progressBar.setProgress(j*10);
-                            }//run*/
-                        });
-                    }
-
-
-                    rvSolutions.post(new Runnable() {
-                        public void run() {
-                            ///Text (Toast) ausgeben
-                            String text = "";
-                            text = text + String.valueOf(nrOfSolutions);
-                            text = text + " solutions found for ";
-                            text = text + s;
-                            Toast.makeText(MainActivity.this, text, Toast.LENGTH_SHORT).show();
-
-                            //Anzeigen
-                            adapter.updateSolutions(solutions);
-                        }//run*/
-                    });
-                }//run
-            }).start();
-        }//if (s.length() == 6) {
 
     }//solveHectoc
 
