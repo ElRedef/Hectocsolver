@@ -6,25 +6,14 @@ package toc.hec.hectocsolver;
 
 
 import android.os.Bundle;
-import android.preference.Preference;
-import android.support.v4.app.Fragment;
-
-
-
-
 
 public class SettingsFragment extends android.preference.PreferenceFragment {
-
-
-
 
     @Override
     public void onCreate(final Bundle savedInstanceState)
     {
         super.onCreate(savedInstanceState);
         addPreferencesFromResource(R.xml.preferences);
-
-
 
     }
 

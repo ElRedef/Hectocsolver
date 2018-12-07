@@ -84,11 +84,6 @@ public class MainActivity extends AppCompatActivity {
 
         PreferenceManager.setDefaultValues(this, R.xml.preferences, false);
 
-        SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(this);
-        Boolean switchPref = sharedPref.getBoolean(SettingsActivity.KEY_PREF_EXAMPLE_SWITCH, false);
-
-        Toast.makeText(this, switchPref.toString(), Toast.LENGTH_SHORT).show();
-
    }//on create
 
     public static void hideKeyboard(Activity activity) {
@@ -132,6 +127,13 @@ public class MainActivity extends AppCompatActivity {
 
         //Keyboard schliessen
         hideKeyboard(this);
+
+
+        SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(this);
+        Boolean switchPref = sharedPref.getBoolean(SettingsActivity.KEY_PREF_EXAMPLE_SWITCH, false);
+
+        Toast.makeText(this, switchPref.toString(), Toast.LENGTH_SHORT).show();
+
 
         //Worker Thread anlegen und starten
         new Thread(new Runnable() {
