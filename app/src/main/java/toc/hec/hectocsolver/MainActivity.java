@@ -147,7 +147,7 @@ public class MainActivity extends AppCompatActivity {
 
                     for(int i = 0; i< 10; i++) {
                         try {
-                            Thread.sleep(500);
+                            Thread.sleep(50);
                         } catch (InterruptedException e) {}
 
                         final int j = i+1;
