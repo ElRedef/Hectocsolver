@@ -1,4 +1,5 @@
 <resources>
     <string name="app_name">HectocSolver</string>
     <string name="KeyInDescription">HectocValueInput</string>
+    <string name="action_settings">Settings</string>
 </resources>
