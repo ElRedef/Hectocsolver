@@ -10,11 +10,11 @@ import java.util.*;
  */
 class Hectoc{
 
-    private ArrayList<Solution> solutions = new ArrayList<Solution>();
+    private ArrayList<Solution> solutions = new ArrayList<Solution>();  //hier werden die Loesungen gespeichert
     private List<String> signs = Arrays.asList( "", "+","-","*","/"); //Diese zeichen werden iteriert
 
     /**
-     *
+     *  Stellt ein welche Zeichen fuer die Loesung verwendet werden sollen
      * @param switch_multiplication Soll eine Multiplikation verwendet werden
      * @param switch_division Soll eine Division verwendet werden
      * @param switch_power Soll die "Hoch" Funktion verwendet werden
@@ -31,25 +31,20 @@ class Hectoc{
         if(switch_division) signs.add("/");
     }
 
+    /**
+     *
+     * @param switch_filter_brackets  Filtert Klammern raus die keine neue Lösung bilden
+     * @param switch_filter_trivials  Filtert Lösungen die sich "trivial" aus anderen ergeben
+     */
     public void setFilterOptions(Boolean switch_filter_brackets,Boolean switch_filter_trivials){
 
     }
 
 
-    public int solve_old(List<String> form)
-    {
-        solutions.clear();
-
-        for (int i = 1; i <= 3; i++) {
-            solutions.add(new Solution("a+b+c+2xd " ));
-        }
-        solutions.add( new Solution("a+b"));
-        solutions.add( new Solution("1+(2+3+4)*(5+6)"));
-
-        return solutions.size();
-    }
-
-
+    /**
+     *  Gibt die Lösungen zurück. 
+      * @return Alle bekannten Lösungen
+     */
    public ArrayList<Solution> getSolutions(){
        return solutions;
    }
