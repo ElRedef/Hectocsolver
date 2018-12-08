@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.os.Handler;
 import android.preference.PreferenceManager;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.LinearLayoutManager;
@@ -96,6 +97,7 @@ public class MainActivity extends AppCompatActivity
     private void solveHectoc()
     {
         final Editable s = txtHectocEntry.getText();
+		final Hectoc myHecToc = new Hectoc();
 
         //Keyboard schliessen
         hideKeyboard(this);
@@ -125,26 +127,10 @@ public class MainActivity extends AppCompatActivity
                 List<String> problem = Arrays.asList(s1,s2,s3,s4,s5,s6);
 
                 //Loesen
-                Hectoc myHecToc = new Hectoc();
                 myHecToc.setSolverOptions(switch_multiplication,switch_division,switch_power,switch_brackets);
                 myHecToc.setFilterOptions(switch_filter_brackets,switch_filter_trivials);
                 final int nrOfSolutions = myHecToc.solve(problem);
                 solutions = myHecToc.getSolutions();
-
-                //Dummy, damit das loesen etwas dauert
-                for(int i = 0; i< 10; i++) {
-                    try {
-                        Thread.sleep(50);
-                    } catch (InterruptedException e) {}
-
-                    final int j = i+1;
-
-                    progressBar.post(new Runnable() {
-                        public void run() {
-                            progressBar.setProgress(j*10);
-                        }//run*/
-                    });
-                }
 
                 //Ergebnis schreiben
                 rvSolutions.post(new Runnable() {
@@ -162,6 +148,35 @@ public class MainActivity extends AppCompatActivity
                 });
             }//run
         }).start();  //WorkerThread start
+
+
+        //Timer thread der den Fortschritt anzeigt
+        final Handler handler = new Handler();
+        handler.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                final int j = myHecToc.getProgress();
+
+                //updaten
+                progressBar.post(new Runnable() {
+                    public void run() {
+                        progressBar.setProgress(j);
+                    }//run
+                });
+
+                if(j<99) { //wenn noch nicht fertig (=99%) dann nochmal starten
+                    handler.postDelayed(this, 100);
+                }
+                else { //Timer stoppen und Firtschritt auf 100% stellen
+                    //Toast.makeText(MainActivity.this, "Timer stopped", Toast.LENGTH_SHORT).show();
+                    progressBar.post(new Runnable() {
+                        public void run() {
+                            progressBar.setProgress(100);
+                        }//run
+                    });
+                }
+            }
+        }, 200);
 
     }//solveHectoc
 

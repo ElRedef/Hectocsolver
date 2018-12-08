@@ -12,6 +12,7 @@ class Hectoc{
 
     private ArrayList<Solution> solutions = new ArrayList<Solution>();  //hier werden die Loesungen gespeichert
     private List<String> signs = Arrays.asList( "", "+","-","*","/"); //Diese zeichen werden iteriert
+    private int progress =0; //aktueller Fortschritt beim loesen
 
     /**
      *  Stellt ein welche Zeichen fuer die Loesung verwendet werden sollen
@@ -48,6 +49,19 @@ class Hectoc{
    public ArrayList<Solution> getSolutions(){
        return solutions;
    }
+
+    /**
+     *  Gibt den aktuellen Fortschritt beim loesen zurueck
+     * @return Fortschritt in Prozent
+     */
+    public int getProgress(){
+        double maxval = 3150;
+
+        double retval = 100.0 *(double) progress;
+        retval = retval / maxval;
+
+        return (int) retval;
+    }
 
 
    private String formatProposal(List<String> a,List<String> s){
@@ -116,6 +130,12 @@ class Hectoc{
                         for(String s4: signs){
                             proposal.set(4, s4);
                             int ret = solveProposal(problem, proposal,ret_val);
+                            try {
+                                Thread.sleep(1);
+                            } catch (InterruptedException e) {}
+
+                            progress++;
+
                             if(ret == 0){
                                 if (ret_val[0]==100.0){
                                     String s = formatProposal(problem, proposal);
