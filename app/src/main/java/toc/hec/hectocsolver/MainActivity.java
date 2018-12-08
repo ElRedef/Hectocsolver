@@ -91,19 +91,6 @@ public class MainActivity extends AppCompatActivity
 
 
     /**
-     * Setzt alles auf den Anfangszustand zurueck
-     */
-    //
-    private void clear()
-    {
-        progressBar.setProgress(0);
-        solutions.clear();
-        adapter.updateSolutions(solutions);
-        txtHectocEntry.getText().clear();
-    }
-
-
-    /**
      *  Liest die Daten aus dem Feld, startet einen neuen Thread und loest das raetsel
      */
     private void solveHectoc()
@@ -193,8 +180,7 @@ public class MainActivity extends AppCompatActivity
         if (id == R.id.action_settings) {
             Intent intent = new Intent(this, SettingsActivity.class);
             startActivity(intent);
-            clear();
-            return true;
+             return true;
         }
 
         return super.onOptionsItemSelected(item);

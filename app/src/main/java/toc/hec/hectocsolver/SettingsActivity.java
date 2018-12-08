@@ -34,6 +34,10 @@ public class SettingsActivity extends AppCompatPreferenceActivity {
         }
     }
 
+    @Override
+    public void onBackPressed() {
+        NavUtils.navigateUpFromSameTask(this);
+    }
 
     @Override
     public boolean onMenuItemSelected(int featureId, MenuItem item) {
