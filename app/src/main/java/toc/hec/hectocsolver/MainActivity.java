@@ -5,8 +5,6 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
-import android.support.design.widget.FloatingActionButton;
-import android.support.design.widget.Snackbar;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.LinearLayoutManager;
 import android.support.v7.widget.RecyclerView;
@@ -31,6 +29,7 @@ public class MainActivity extends AppCompatActivity {
     private RecyclerView rvSolutions;
     private SolutionsAdapter adapter;
     private ProgressBar progressBar;
+    private HectocEntryEditText txtHectocEntry;
 
 
     @Override
@@ -40,7 +39,7 @@ public class MainActivity extends AppCompatActivity {
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
 
-        final HectocEntryEditText txtHectocEntry =  findViewById(R.id.NumberInput);
+        txtHectocEntry =  findViewById(R.id.NumberInput);
         txtHectocEntry.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
@@ -66,6 +65,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
+
         //Recyvlerview im Layout finden
         rvSolutions =  findViewById(R.id.rvSolutions);
 
@@ -85,6 +85,15 @@ public class MainActivity extends AppCompatActivity {
         PreferenceManager.setDefaultValues(this, R.xml.preferences, false);
 
    }//on create
+
+    //Setzt alles auf den Anfangszustand zurueck
+    private void clear()
+    {
+        progressBar.setProgress(0);
+        solutions.clear();
+        adapter.updateSolutions(solutions);
+        txtHectocEntry.getText().clear();
+    }
 
     public static void hideKeyboard(Activity activity) {
         InputMethodManager imm = (InputMethodManager) activity.getSystemService(Activity.INPUT_METHOD_SERVICE);
@@ -115,6 +124,7 @@ public class MainActivity extends AppCompatActivity {
         if (id == R.id.action_settings) {
             Intent intent = new Intent(this, SettingsActivity.class);
             startActivity(intent);
+            clear();
             return true;
          }
 
@@ -122,7 +132,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void solveHectoc() {
-        final HectocEntryEditText txtHectocEntry =  findViewById(R.id.NumberInput);
+
         final Editable s = txtHectocEntry.getText();
 
         //Keyboard schliessen
