@@ -5,15 +5,33 @@ import java.text.*;
 import java.util.*;
 
 
+/**
+ * Loest ein Hectoc Raetes
+ */
 class Hectoc{
 
     private ArrayList<Solution> solutions = new ArrayList<Solution>();
-    private List<String> signs = Arrays.asList( "", "+","-","*","/"); //Diese zeichen werden interiert
+    private List<String> signs = Arrays.asList( "", "+","-","*","/"); //Diese zeichen werden iteriert
 
-    public void Settings(Boolean switch_multiplication,Boolean switch_division,Boolean switch_power,Boolean switch_brackets, Boolean switch_filter_brackets,Boolean switch_filter_trivials)
+    /**
+     *
+     * @param switch_multiplication Soll eine Multiplikation verwendet werden
+     * @param switch_division Soll eine Division verwendet werden
+     * @param switch_power Soll die "Hoch" Funktion verwendet werden
+     * @param switch_brackets Sollen Klammern verwendet werden
+     */
+    public void setSolverOptions(Boolean switch_multiplication, Boolean switch_division, Boolean switch_power, Boolean switch_brackets)
     {
+        signs = new ArrayList();
+        signs.add("");
+        signs.add("+");
+        signs.add("-");
 
+        if(switch_multiplication) signs.add("*");
+        if(switch_division) signs.add("/");
+    }
 
+    public void setFilterOptions(Boolean switch_filter_brackets,Boolean switch_filter_trivials){
 
     }
 

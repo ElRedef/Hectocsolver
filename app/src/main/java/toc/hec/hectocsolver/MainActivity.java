@@ -139,7 +139,8 @@ public class MainActivity extends AppCompatActivity
 
                 //Loesen
                 Hectoc myHecToc = new Hectoc();
-                myHecToc.Settings(switch_multiplication,switch_division,switch_power,switch_brackets, switch_filter_brackets,switch_filter_trivials);
+                myHecToc.setSolverOptions(switch_multiplication,switch_division,switch_power,switch_brackets);
+                myHecToc.setFilterOptions(switch_filter_brackets,switch_filter_trivials);
                 final int nrOfSolutions = myHecToc.solve(problem);
                 solutions = myHecToc.getSolutions();
 
