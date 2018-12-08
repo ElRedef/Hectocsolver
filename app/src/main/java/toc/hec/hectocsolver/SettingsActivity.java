@@ -1,18 +1,44 @@
 package toc.hec.hectocsolver;
 
 import android.os.Bundle;
-import android.preference.PreferenceActivity;
+import android.support.v4.app.NavUtils;
+import android.support.v7.app.ActionBar;
+import android.view.MenuItem;
 
-public class SettingsActivity extends PreferenceActivity {
+
+public class SettingsActivity extends AppCompatPreferenceActivity {
     public static final String KEY_PREF_EXAMPLE_SWITCH = "example_switch";
 
-        @Override
-        protected void onCreate(final Bundle savedInstanceState)
-        {
-            super.onCreate(savedInstanceState);
-            getFragmentManager().beginTransaction().replace(android.R.id.content, new SettingsFragment()).commit();
-
-        }
-
+    @Override
+    protected void onCreate(final Bundle savedInstanceState)
+    {
+        super.onCreate(savedInstanceState);
+        getFragmentManager().beginTransaction().replace(android.R.id.content, new SettingsFragment()).commit();
+        super.onCreate(savedInstanceState);
+        setupActionBar();
 
     }
+
+    private void setupActionBar() {
+        ActionBar actionBar = getSupportActionBar();
+        if (actionBar != null) {
+            // Show the Up button in the action bar.
+            actionBar.setDisplayHomeAsUpEnabled(true);
+        }
+    }
+
+
+    @Override
+    public boolean onMenuItemSelected(int featureId, MenuItem item) {
+        int id = item.getItemId();
+        if (id == android.R.id.home) {
+            if (!super.onMenuItemSelected(featureId, item)) {
+                NavUtils.navigateUpFromSameTask(this);
+            }
+            return true;
+        }
+        return super.onMenuItemSelected(featureId, item);
+    }
+
+
+}
