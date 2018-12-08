@@ -130,10 +130,15 @@ public class MainActivity extends AppCompatActivity {
 
 
         SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(this);
-        Boolean switch_multiplication = sharedPref.getBoolean(SettingsActivity.KEY_PREF_MULTIPLICATION_SWITCH, false);
+        final Boolean switch_multiplication = sharedPref.getBoolean(SettingsActivity.KEY_PREF_MULTIPLICATION_SWITCH, false);
+        final Boolean switch_division = sharedPref.getBoolean(SettingsActivity.KEY_PREF_DIVISION_SWITCH, false);
+        final Boolean switch_power = sharedPref.getBoolean(SettingsActivity.KEY_PREF_POWER_SWITCH, false);
+        final Boolean switch_brackets = sharedPref.getBoolean(SettingsActivity.KEY_PREF_BRACKETS_SWITCH, false);
+        final Boolean switch_filter_brackets = sharedPref.getBoolean(SettingsActivity.KEY_PREF_FILTERBRACKETS_SWITCH, false);
+        final Boolean switch_filter_trivials = sharedPref.getBoolean(SettingsActivity.KEY_PREF_FILTERTRIVIALS_SWITCH, false);
 
-        Toast.makeText(this, switch_multiplication.toString(), Toast.LENGTH_SHORT).show();
-
+        //Toast.makeText(this, "Multiplication: "+switch_multiplication.toString(), Toast.LENGTH_SHORT).show();
+        //Toast.makeText(this, "Division: "+switch_division.toString(), Toast.LENGTH_SHORT).show();
 
         //Worker Thread anlegen und starten
         new Thread(new Runnable() {
@@ -150,6 +155,7 @@ public class MainActivity extends AppCompatActivity {
 
             //Loesen
             Hectoc myHecToc = new Hectoc();
+            myHecToc.Settings(switch_multiplication,switch_division,switch_power,switch_brackets, switch_filter_brackets,switch_filter_trivials);
             final int nrOfSolutions = myHecToc.solve(problem);
             solutions = myHecToc.getSolutions();
 

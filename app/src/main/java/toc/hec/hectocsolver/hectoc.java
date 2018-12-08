@@ -10,6 +10,14 @@ class Hectoc{
     private ArrayList<Solution> solutions = new ArrayList<Solution>();
     private List<String> signs = Arrays.asList( "", "+","-","*","/"); //Diese zeichen werden interiert
 
+    public void Settings(Boolean switch_multiplication,Boolean switch_division,Boolean switch_power,Boolean switch_brackets, Boolean switch_filter_brackets,Boolean switch_filter_trivials)
+    {
+
+
+
+    }
+
+
     public int solve_old(List<String> form)
     {
         solutions.clear();
