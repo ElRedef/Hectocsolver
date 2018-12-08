@@ -32,7 +32,7 @@
         android:defaultValue="true"
         android:key="switch_filter_brackets"
         android:summary='Turn this OFF to show all possibilities to set brackets. '
-        android:title="Filer unnecessary brackets" />
+        android:title="Filter unnecessary brackets" />
     <SwitchPreference
         android:defaultValue="true"
         android:key="switch_filter_trivials"
