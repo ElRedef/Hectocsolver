@@ -6,9 +6,47 @@
         android:title="Settings option"
         android:key="example_switch"
         android:summary="Turn this option on or off" />
-    <CheckBoxPreference
+
+
+
+    <PreferenceCategory android:title="Solver Settings">
+    </PreferenceCategory>
+
+    <SwitchPreference
+        android:defaultValue="true"
+        android:key="switch_multiplication"
+        android:summary='Turn this ON to use the "*" sign in the solutions'
+        android:title='Use "Multiplication"' />
+    <SwitchPreference
+        android:defaultValue="true"
+        android:key="switch_division"
+        android:summary='Turn this ON to use the "/" sign in the solutions'
+        android:title='Use "Division"' />
+    <SwitchPreference
         android:defaultValue="false"
-        android:key="check_box_preference_1"
-        android:title="Check box preference" />
+        android:key="switch_power"
+        android:summary='Turn this ON to use the "^" sign in the solutions'
+        android:title='Use "Power"' />
+    <SwitchPreference
+        android:defaultValue="false"
+        android:key="switch_brackets"
+        android:summary='Turn this ON to use the "(" and ") "sign in the solutions'
+        android:title="Use brackets" />
+
+
+    <PreferenceCategory android:title="Filter Settings">
+    </PreferenceCategory>
+    <SwitchPreference
+        android:defaultValue="true"
+        android:key="switch_filter_brackets"
+        android:title="Filer unnecessary brackets" />
+    <SwitchPreference
+        android:defaultValue="false"
+        android:key="switch_filter_trivials"
+        android:title="Filter trivial solutions" />
+
+
+
+
 </PreferenceScreen>
 

@@ -8,6 +8,7 @@ import android.view.MenuItem;
 
 public class SettingsActivity extends AppCompatPreferenceActivity {
     public static final String KEY_PREF_EXAMPLE_SWITCH = "example_switch";
+    public static final String KEY_PREF_MULTIPLICATION_SWITCH = "switch_multiplication";
 
     @Override
     protected void onCreate(final Bundle savedInstanceState)

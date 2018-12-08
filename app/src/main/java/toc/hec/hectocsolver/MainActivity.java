@@ -130,9 +130,9 @@ public class MainActivity extends AppCompatActivity {
 
 
         SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(this);
-        Boolean switchPref = sharedPref.getBoolean(SettingsActivity.KEY_PREF_EXAMPLE_SWITCH, false);
+        Boolean switch_multiplication = sharedPref.getBoolean(SettingsActivity.KEY_PREF_MULTIPLICATION_SWITCH, false);
 
-        Toast.makeText(this, switchPref.toString(), Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, switch_multiplication.toString(), Toast.LENGTH_SHORT).show();
 
 
         //Worker Thread anlegen und starten
