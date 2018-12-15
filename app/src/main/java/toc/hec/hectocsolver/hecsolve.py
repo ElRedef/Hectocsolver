@@ -19,6 +19,7 @@ class hecSolve:
 
 
     def build_bracket_list(self):
+        i=0
 
         so = ["","("]
         sc = ["",")"]
@@ -40,9 +41,12 @@ class hecSolve:
                                                     for c5 in sc:
                                                         o = [o0,o1,o2,o3,o4,o5]
                                                         c = [c0,c1,c2,c3,c4,c5] 
+                                                        i=i+1
                                                         if self.check_brackets(o,c) == 0:
+                                                            
                                                             self.bracket_list_o.append(o)
                                                             self.bracket_list_c.append(c)
+        print(i)
  
   
     
@@ -91,6 +95,9 @@ class hecSolve:
         f = self.get_formula_from_bracket(a,s,o,c)
 
         #print(f)
+        #print(o)
+        #print(c)
+
         self.form.set_formula(f)
         ret_val = self.form.solve()
 
@@ -179,6 +186,7 @@ class hecSolve:
     def solveProposal_brackets_fast(self,a,s):
         
         ret_val = 0.0
+        #self.printFormula(a,s,None,None) 
     
         for i in range(0,len(self.bracket_list_o)): # Alle Klammerkombinationen durchprobieren
             self.tries = self.tries +1 
@@ -204,7 +212,7 @@ class hecSolve:
         print("--------------------------------")
         print ("Solving " + str(problem))
 
-        signs = ["", "+","-","*","/"]
+        signs = ["", "+","-","*","/","^"]
         solution = ["+","+","+","+","+"]
 
         start = time.time()
@@ -249,15 +257,16 @@ if __name__ == '__main__':
     #solver.solveHectoc([2,7,1,1,2,7])  #pow(2,7)-(1+1+2)*7
     solver.solveHectoc([1,1,1,1,1,1]) 
 
-    #solver.solveProposal_brackets_fast([1,2,3,4,5,6],["+","+","+","*","+"])
-    
+
+
+    #solver.solveProposal_brackets_fast([2,7,1,1,2,7],["+","-","","^","/"])
+
    
 
 
 ######################################
 #TODO
 #####################################
-# Power/Hoch
 # Fuehrende Nullen und +-0 am Schluss aussortieren
 # 0 * 0 aussortieren
 # M *1  / 1 aussortieren

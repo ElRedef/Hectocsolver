@@ -2,7 +2,6 @@ import unittest
 
 class formula:
 
-  
     
 
     def set_formula(self,formula):
@@ -64,10 +63,24 @@ class formula:
             ps = self.f.index("^") # Position des zeichens
             po1 = ps-1 # Position des ersten operanden
             po2 = ps+1 # Position des zweiten operanden
-            e = pow(float(self.f[po1]) , float(self.f[po2]))
+            if (float(self.f[po1])==0) & (float(self.f[po2]) < 0):  # Null hoch negative Zahl abfangen
+                return 1
+
+            # negative Zahlen duerfen keinen Nicht-Ganzzahligen Exponenten haben
+        # 
+                
+            try:    
+                e = pow(float(self.f[po1]) , float(self.f[po2]))
+            except:
+                return 2
+
+     
+            if isinstance(e, complex):
+                return 3
             self.f.pop(po2)
             self.f.pop(ps)
             self.f[po1]= e
+        return 0
 
 
     def solve_preprozess(self): # entfernt führende Nullen
@@ -130,7 +143,9 @@ class formula:
         if ret != 0:
             return (ret,0)
 
-        self.solve_power()
+        ret = self.solve_power()
+        if ret != 0:
+            return (ret,0)
             
         ret = self.solve_division()
         if ret != 0:
@@ -289,11 +304,11 @@ class TestCases(unittest.TestCase):
 
         f = ["3","^","2"]
         form.set_formula(f)
-        #self.assertEqual(form.solve(),(0,9))
+        self.assertEqual(form.solve(),(0,9))
 
         f = ["3","*","2","^","4"]
         form.set_formula(f)
-        #self.assertEqual(form.solve(),(0,48))
+        self.assertEqual(form.solve(),(0,48))
 
         f = ["(", "3","*","2",")", "^","4"]
         form.set_formula(f)
@@ -303,6 +318,14 @@ class TestCases(unittest.TestCase):
         form.set_formula(f)
         self.assertEqual(form.solve(),(0,1248))
 
+        #Test Null hoch negative Zahl
+        f = ["0","^","-2"]
+        form.set_formula(f)
+        self.assertEqual(form.solve(),(1,0))
+
+        f = ['', 2, '', '+', '(', 7, '', '-', '', 1, '', '', '', 1, ')', '^', '(', 2, '', '/', '', 7, ')']
+        form.set_formula(f)
+        self.assertEqual(form.solve(),(3,0))
 
 
 if __name__ == '__main__':

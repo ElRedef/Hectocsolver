@@ -1,7 +1,6 @@
 
 package toc.hec.hectocsolver;
 
-import java.text.*;
 import java.util.*;
 
 
@@ -12,13 +11,13 @@ import java.util.*;
 class Hectoc{
 
     private ArrayList<Solution> solutions = new ArrayList<Solution>();  //hier werden die Loesungen gespeichert
-    private List<String> signs = Arrays.asList( "", "+","-","*","/","^"); //Diese zeichen werden interiert
-	private int progress =0; //aktueller Fortschritt beim loesen
-    private List<List> bracket_list_o = new ArrayList<List>();
-    private List<List> bracket_list_c = new ArrayList<List>();
-    private int succesfull_tries = 0;
-    public int tries = 0;
-    private int no_of_solutions = 0;
+    private List<String> signs; //Diese zeichen werden interiert
+    private List<List> bracket_list_o = new ArrayList<List>();  // alle Moeglichkeiten offener Klammern
+    private List<List> bracket_list_c = new ArrayList<List>();  //alle Moeglichkeiten geschlossener Klammern
+    private int tries = 0; //Anzahl durchgefuerhter Versuche
+    private Boolean use_brackets;
+    private Boolean isRunning;
+
 
 
     public Hectoc()
@@ -43,6 +42,10 @@ class Hectoc{
 
         if(switch_multiplication) signs.add("*");
         if(switch_division) signs.add("/");
+        if(switch_power) signs.add("^");
+
+        use_brackets = switch_brackets;
+
     }
 
     /**
@@ -68,12 +71,14 @@ class Hectoc{
      * @return Fortschritt in Prozent
      */
     public int getProgress(){
-        double maxval = 3150;
+        double maxval = Math.pow(signs.size(),5);
 
-        double retval = 100.0 *(double) progress;
+        double retval = 100.0 *(double) tries;
         retval = retval / maxval;
 
-        return (int) retval;
+        if ( retval > 99.0) retval = 99.0;
+        if(isRunning) return (int) retval;
+        else return 100;
     }
 
    
@@ -218,7 +223,6 @@ class Hectoc{
     private int process_bracket_proposal(List<String>a , List<String> s,List<String>o , List<String> c,Double[] ret_val){
         
         Formula form = new Formula();
-        succesfull_tries = succesfull_tries +1;
 
         List<String> f = get_formula_from_bracket(a,s,o,c);
 
@@ -274,7 +278,6 @@ class Hectoc{
         //printFormula(a,s,o,c);
         String sol = formatProposal(a,s,o,c);
         solutions.add( new Solution(sol));
-        no_of_solutions = no_of_solutions +1 ;
     }
   
 
@@ -291,9 +294,6 @@ class Hectoc{
         Double ret_val[] = new Double[1];
         ret_val[0] = 0.0;
         int ret = 0;
-        
-        
-        tries = tries +1 ;
 
         ret = process_bracket_proposal(a,s,o,c,ret_val);
         if ((ret == 0 ) & (ret_val[0] == 100)){
@@ -313,7 +313,7 @@ class Hectoc{
         //for i in range(0,len(self.bracket_list_o)): # Alle Klammerkombinationen durchprobieren
         for (i = 0 ; i< bracket_list_o.size(); i++)
         {
-            tries = tries +1 ;
+
             ret = process_bracket_proposal(a,s,bracket_list_o.get(i),bracket_list_c.get(i),ret_val);
             if ((ret == 0 ) & (ret_val[0] == 100)){
                 addSolution(a,s,bracket_list_o.get(i),bracket_list_c.get(i));
@@ -332,6 +332,7 @@ class Hectoc{
 
     public int solve(List<String> problem){
         solutions.clear();
+        isRunning = true;
         //Double ret_val[] = new Double[1];
   
         List<String> proposal = Arrays.asList( "", "","","","");
@@ -346,21 +347,20 @@ class Hectoc{
                          proposal.set(3, s3);
                          for(String s4: signs){
                              proposal.set(4, s4);
-                             //int ret = solveProposal(problem, proposal,ret_val);
-                             int ret = solveProposal_brackets_fast(problem, proposal);
-                             if(ret == 0){
-                                 /*if (ret_val[0]==100.0){
-                                     String s = formatProposal(problem, proposal);
-                                     solutions.add( new Solution(s));
-                                     //System.out.println(s);
-                                 }*/
-                             }
+                                tries = tries +1;
+                                if(use_brackets){
+                                    solveProposal_brackets_fast(problem, proposal);
+                                }
+                                else{
+                                    solveProposal_brackets_no(problem, proposal);
+                                }
                          }
                      }
                  }
              }
          }
-        System.out.println("Versuche: "+ Integer.toString(tries));
+         isRunning = false;
+        //System.out.println("Versuche: "+ Integer.toString(tries));
         return solutions.size();
     }
 
