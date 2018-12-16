@@ -91,12 +91,24 @@ public class MainActivity extends AppCompatActivity
    }//on create
 
 
+    private List<String> getProblem() {
+        //Array aus Text generieren
+        final Editable s = txtHectocEntry.getText();
+        String s1 = String.valueOf(s.charAt(0));
+        String s2 = String.valueOf(s.charAt(1));
+        String s3 = String.valueOf(s.charAt(2));
+        String s4 = String.valueOf(s.charAt(3));
+        String s5 = String.valueOf(s.charAt(4));
+        String s6 = String.valueOf(s.charAt(5));
+        return Arrays.asList(s1,s2,s3,s4,s5,s6);
+    }
+
+
     /**
      *  Liest die Daten aus dem Feld, startet einen neuen Thread und loest das raetsel
      */
     private void solveHectoc()
     {
-        final Editable s = txtHectocEntry.getText();
 		final Hectoc myHecToc = new Hectoc();
 
         //Keyboard schliessen
@@ -110,27 +122,17 @@ public class MainActivity extends AppCompatActivity
         final Boolean switch_brackets = sharedPref.getBoolean(SettingsActivity.KEY_PREF_BRACKETS_SWITCH, false);
         final Boolean switch_filter_brackets = sharedPref.getBoolean(SettingsActivity.KEY_PREF_FILTERBRACKETS_SWITCH, false);
         final Boolean switch_filter_trivials = sharedPref.getBoolean(SettingsActivity.KEY_PREF_FILTERTRIVIALS_SWITCH, false);
-        //Toast.makeText(this, "Multiplication: "+switch_multiplication.toString(), Toast.LENGTH_SHORT).show();
-        //Toast.makeText(this, "Division: "+switch_division.toString(), Toast.LENGTH_SHORT).show();
 
-        //Worker Thread anlegen und starten
+        //Problem(Zahlen) abholen
+        final List<String> problem = getProblem();
+
+        //Worker Thread anlegen und Loesen
         new Thread(new Runnable() {
             public void run()
             {
-                //Array aus Text generieren
-                String s1 = String.valueOf(s.charAt(0));
-                String s2 = String.valueOf(s.charAt(1));
-                String s3 = String.valueOf(s.charAt(2));
-                String s4 = String.valueOf(s.charAt(3));
-                String s5 = String.valueOf(s.charAt(4));
-                String s6 = String.valueOf(s.charAt(5));
-                List<String> problem = Arrays.asList(s1,s2,s3,s4,s5,s6);
-
-                //Loesen
                 myHecToc.setSolverOptions(switch_multiplication,switch_division,switch_power,switch_brackets);
                 myHecToc.setFilterOptions(switch_filter_brackets,switch_filter_trivials);
                 myHecToc.solve(problem);
-
             }//run
         }).start();  //WorkerThread start
 
@@ -140,17 +142,15 @@ public class MainActivity extends AppCompatActivity
         handler.postDelayed(new Runnable() {
             @Override
             public void run() {
-                final int j = myHecToc.getProgress();
+                final int progress = myHecToc.getProgress();
 
-                //updaten
-                progressBar.post(new Runnable() {
-                    public void run() {
-                        progressBar.setProgress(j);
-                    }//run
-                });
+                if(progress<=99) { //wenn noch nicht fertig (=99%) dann nochmal starten
 
-                if(j<=99) { //wenn noch nicht fertig (=99%) dann nochmal starten
-                    handler.postDelayed(this, 100);
+                    //updaten
+                    progressBar.post(new Runnable() {
+                        public void run() {progressBar.setProgress(progress);}//run
+                    });
+                    handler.postDelayed(this, 100); //in 100 Milisekunden erneut starten
                 }
                 else { //Timer stoppen und Fortschritt auf 100% stellen
                     //Ergebnis schreiben
@@ -158,23 +158,18 @@ public class MainActivity extends AppCompatActivity
                         public void run() {
                             ///Text (Toast) ausgeben
                             solutions = myHecToc.getSolutions();
-                            String text = "";
-                            text = text + String.valueOf(solutions.size());
-                            text = text + " solutions found for ";
-                            text = text + s;
+                            String text = String.valueOf(solutions.size()) + " solutions found";;
                             Toast.makeText(MainActivity.this, text, Toast.LENGTH_SHORT).show();
 
                             //Anzeigen
                             adapter.updateSolutions(solutions);
                             progressBar.setProgress(100);
                         }//run*/
-                });
-
-
-
+                    });//rvSolutions.post
                 }//else
-            }
+            }//run
         }, 200);
+
 
     }//solveHectoc
 
