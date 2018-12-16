@@ -25,22 +25,5 @@
         android:summary='Turn this ON to use the "(" and ")" signs in the solutions.'
         android:title='Use "Brackets"' />
 
-
-    <PreferenceCategory android:title="Filter Settings">
-    </PreferenceCategory>
-    <SwitchPreference
-        android:defaultValue="true"
-        android:key="switch_filter_brackets"
-        android:summary='Turn this OFF to show all possibilities to set brackets. '
-        android:title="Filter unnecessary brackets" />
-    <SwitchPreference
-        android:defaultValue="true"
-        android:key="switch_filter_trivials"
-        android:summary='Example: \nDo not show (0500 / 5 + 0) and (0500 / 5 - 0).'
-        android:title="Filters trivial solutions." />
-
-
-
-
 </PreferenceScreen>
 
