@@ -129,23 +129,8 @@ public class MainActivity extends AppCompatActivity
                 //Loesen
                 myHecToc.setSolverOptions(switch_multiplication,switch_division,switch_power,switch_brackets);
                 myHecToc.setFilterOptions(switch_filter_brackets,switch_filter_trivials);
-                final int nrOfSolutions = myHecToc.solve(problem);
-                solutions = myHecToc.getSolutions();
+                myHecToc.solve(problem);
 
-                //Ergebnis schreiben
-                rvSolutions.post(new Runnable() {
-                    public void run() {
-                        ///Text (Toast) ausgeben
-                        String text = "";
-                        text = text + String.valueOf(nrOfSolutions);
-                        text = text + " solutions found for ";
-                        text = text + s;
-                        Toast.makeText(MainActivity.this, text, Toast.LENGTH_SHORT).show();
-
-                        //Anzeigen
-                        adapter.updateSolutions(solutions);
-                    }//run*/
-                });
             }//run
         }).start();  //WorkerThread start
 
@@ -164,17 +149,30 @@ public class MainActivity extends AppCompatActivity
                     }//run
                 });
 
-                if(j<99) { //wenn noch nicht fertig (=99%) dann nochmal starten
+                if(j<=99) { //wenn noch nicht fertig (=99%) dann nochmal starten
                     handler.postDelayed(this, 100);
                 }
-                else { //Timer stoppen und Firtschritt auf 100% stellen
-                    //Toast.makeText(MainActivity.this, "Timer stopped", Toast.LENGTH_SHORT).show();
-                    progressBar.post(new Runnable() {
+                else { //Timer stoppen und Fortschritt auf 100% stellen
+                    //Ergebnis schreiben
+                    rvSolutions.post(new Runnable() {
                         public void run() {
+                            ///Text (Toast) ausgeben
+                            solutions = myHecToc.getSolutions();
+                            String text = "";
+                            text = text + String.valueOf(solutions.size());
+                            text = text + " solutions found for ";
+                            text = text + s;
+                            Toast.makeText(MainActivity.this, text, Toast.LENGTH_SHORT).show();
+
+                            //Anzeigen
+                            adapter.updateSolutions(solutions);
                             progressBar.setProgress(100);
-                        }//run
-                    });
-                }
+                        }//run*/
+                });
+
+
+
+                }//else
             }
         }, 200);
 
