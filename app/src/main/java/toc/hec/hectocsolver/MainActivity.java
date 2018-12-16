@@ -125,13 +125,9 @@ public class MainActivity extends AppCompatActivity
         final List<String> problem = getProblem();
 
         //Worker Thread anlegen und Loesen
-        new Thread(new Runnable() {
-            public void run()
-            {
-                myHecToc.setSolverOptions(switch_multiplication,switch_division,switch_power,switch_brackets);
-                myHecToc.solve(problem);
-            }//run
-        }).start();  //WorkerThread start
+        myHecToc.setSolverOptions(switch_multiplication,switch_division,switch_power,switch_brackets);
+        myHecToc.setProblem(problem);
+        myHecToc.start();  //startet den Thread parallel
 
 
         //Timer thread der den Fortschritt anzeigt

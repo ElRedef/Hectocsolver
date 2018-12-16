@@ -16,7 +16,8 @@ class hectoc_test
         long zstVorher =System.currentTimeMillis();
         long zstNacher;
 
-        int nrOfSolutions = myHecToc.solve(form);
+        myHecToc.setProblem(form);
+        int nrOfSolutions = myHecToc.solve();
         solutions = myHecToc.getSolutions();
 
         

@@ -8,7 +8,8 @@ import java.util.*;
 /**
  * Loest ein Hectoc Raetsel
  */
-class Hectoc{
+class Hectoc extends  Thread
+{
 
     private ArrayList<Solution> solutions = new ArrayList<Solution>();  //hier werden die Loesungen gespeichert
     private List<String> signs; //Diese zeichen werden interiert
@@ -17,7 +18,7 @@ class Hectoc{
     private int tries = 0; //Anzahl durchgefuerhter Versuche
     private Boolean use_brackets;
     private Boolean isRunning;
-
+    private List<String> problem;
 
 
     public Hectoc()
@@ -25,6 +26,11 @@ class Hectoc{
         build_bracket_list();
 
     }
+
+    public void setProblem(List<String> prob){
+        problem = prob;
+    }
+
 
 	/**
      *  Stellt ein welche Zeichen fuer die Loesung verwendet werden sollen
@@ -321,7 +327,7 @@ class Hectoc{
    
 
 
-    public int solve(List<String> problem){
+    public int solve(){
         solutions.clear();
         isRunning = true;
         //Double ret_val[] = new Double[1];
@@ -353,6 +359,106 @@ class Hectoc{
          isRunning = false;
         //System.out.println("Versuche: "+ Integer.toString(tries));
         return solutions.size();
+    }
+
+
+
+
+
+    /***********************************************************************************************************
+     *
+     * Vorbereitungen ParallelProzessing
+     *
+     ***********************************************************************************************************/
+
+    public void run(){
+        solve();
+    }
+
+    private String mySingleSign;
+
+    public void setSingleSign(String SingleSign){
+        mySingleSign = SingleSign;
+    }
+
+
+
+
+
+    public void start_solver(List<String> problem){
+        solutions.clear();
+        isRunning = true;
+        for(String s0: signs) {
+            solve_one(s0, problem);
+        }
+        isRunning = false;
+    }
+
+
+
+    public void solve_one(String s0, List<String> problem){
+        solutions.clear();
+        isRunning = true;
+        //Double ret_val[] = new Double[1];
+
+        List<String> proposal = Arrays.asList( "", "","","","");
+
+        //for(String s0: signs){
+            proposal.set(0, s0);
+            for(String s1: signs){
+                proposal.set(1, s1);
+                for(String s2: signs){
+                    proposal.set(2, s2);
+                    for(String s3: signs){
+                        proposal.set(3, s3);
+                        for(String s4: signs){
+                            proposal.set(4, s4);
+                            tries = tries +1;
+                            if(use_brackets){
+                                solveProposal_brackets_fast(problem, proposal);
+                            }
+                            else{
+                                solveProposal_brackets_no(problem, proposal);
+                            }
+                        }
+                    }
+                }
+            }
+        //}
+        isRunning = false;
+        //System.out.println("Versuche: "+ Integer.toString(tries));
+    }
+
+
+
+
+
+
+    public void solve_one_old(String s0, List<String> problem){
+        List<String> proposal = Arrays.asList( "", "","","","");
+
+
+        proposal.set(0, s0);
+        for(String s1: signs){
+            proposal.set(1, s1);
+            for(String s2: signs){
+                proposal.set(2, s2);
+                for(String s3: signs){
+                    proposal.set(3, s3);
+                    for(String s4: signs){
+                        proposal.set(4, s4);
+                        tries = tries +1;
+                        if(use_brackets){
+                            solveProposal_brackets_fast(problem, proposal);
+                        }
+                        else{
+                            solveProposal_brackets_no(problem, proposal);
+                        }
+                    }
+                }
+            }
+        }
+
     }
 
 
