@@ -88,7 +88,7 @@ public class SolutionsAdapter extends RecyclerView.Adapter<SolutionsAdapter.View
     }
 
     public void updateSolutions(List<Solution> solutions) {
-        mSolutions.clear();
+        //mSolutions.clear();
         mSolutions = solutions;
         notifyDataSetChanged();
     }

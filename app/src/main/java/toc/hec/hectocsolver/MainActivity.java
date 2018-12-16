@@ -152,6 +152,8 @@ public class MainActivity extends AppCompatActivity
                 rvSolutions.post(new Runnable() {
                     public void run() {
                         progressBar.setProgress(progress);
+                        solutions = myHecToc.getSolutions();
+                        adapter.updateSolutions(solutions);
 
                         if(progress==100) {
                             ///Text (Toast) ausgeben
@@ -159,8 +161,8 @@ public class MainActivity extends AppCompatActivity
                             Toast.makeText(MainActivity.this, text, Toast.LENGTH_SHORT).show();
 
                             //Anzeigen
-                            solutions = myHecToc.getSolutions();
-                            adapter.updateSolutions(solutions);
+
+
                         }
                     }//run*/
                 });//rvSolutions.post
