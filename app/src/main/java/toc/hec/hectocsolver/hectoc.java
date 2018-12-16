@@ -54,6 +54,10 @@ class Hectoc extends  Thread
 
     }
 
+    public List<String> getSigns(){
+        return signs;
+    }
+
 
     /**
      *  Gibt die Loesungen zuroeck.
@@ -324,9 +328,6 @@ class Hectoc extends  Thread
 
 
 
-   
-
-
     public int solve(){
         solutions.clear();
         isRunning = true;
@@ -372,7 +373,7 @@ class Hectoc extends  Thread
      ***********************************************************************************************************/
 
     public void run(){
-        solve();
+        solve_one();
     }
 
     private String mySingleSign;
@@ -384,19 +385,7 @@ class Hectoc extends  Thread
 
 
 
-
-    public void start_solver(List<String> problem){
-        solutions.clear();
-        isRunning = true;
-        for(String s0: signs) {
-            solve_one(s0, problem);
-        }
-        isRunning = false;
-    }
-
-
-
-    public void solve_one(String s0, List<String> problem){
+    public void solve_one(){
         solutions.clear();
         isRunning = true;
         //Double ret_val[] = new Double[1];
@@ -404,7 +393,7 @@ class Hectoc extends  Thread
         List<String> proposal = Arrays.asList( "", "","","","");
 
         //for(String s0: signs){
-            proposal.set(0, s0);
+            proposal.set(0, mySingleSign);
             for(String s1: signs){
                 proposal.set(1, s1);
                 for(String s2: signs){
