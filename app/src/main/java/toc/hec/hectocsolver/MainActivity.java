@@ -144,30 +144,27 @@ public class MainActivity extends AppCompatActivity
             public void run() {
                 final int progress = myHecToc.getProgress();
 
-                if(progress<=99) { //wenn noch nicht fertig (=99%) dann nochmal starten
+                //wenn noch nicht fertig (=99%) dann nochmal starten
+                if(progress<=99)  handler.postDelayed(this, 100); //in 100 Milisekunden erneut starten
 
-                    //updaten
-                    progressBar.post(new Runnable() {
-                        public void run() {progressBar.setProgress(progress);}//run
-                    });
-                    handler.postDelayed(this, 100); //in 100 Milisekunden erneut starten
-                }
-                else { //Timer stoppen und Fortschritt auf 100% stellen
-                    //Ergebnis schreiben
-                    rvSolutions.post(new Runnable() {
-                        public void run() {
+                //Timer stoppen und Fortschritt auf 100% stellen
+                //Ergebnis schreiben
+                rvSolutions.post(new Runnable() {
+                    public void run() {
+                        progressBar.setProgress(progress);
+
+                        if(progress==100) {
                             ///Text (Toast) ausgeben
-                            solutions = myHecToc.getSolutions();
-                            String text = String.valueOf(solutions.size()) + " solutions found";;
+                            String text = String.valueOf(solutions.size()) + " solutions found";
                             Toast.makeText(MainActivity.this, text, Toast.LENGTH_SHORT).show();
 
                             //Anzeigen
+                            solutions = myHecToc.getSolutions();
                             adapter.updateSolutions(solutions);
-                            progressBar.setProgress(100);
-                        }//run*/
-                    });//rvSolutions.post
-                }//else
-            }//run
+                        }
+                    }//run*/
+                });//rvSolutions.post
+            }//run (timer)
         }, 200);
 
 
