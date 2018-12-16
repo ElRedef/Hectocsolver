@@ -11,9 +11,6 @@ public class SettingsActivity extends AppCompatPreferenceActivity {
     public static final String KEY_PREF_DIVISION_SWITCH = "switch_division";
     public static final String KEY_PREF_POWER_SWITCH = "switch_power";
     public static final String KEY_PREF_BRACKETS_SWITCH = "switch_brackets";
-    public static final String KEY_PREF_FILTERBRACKETS_SWITCH ="switch_filter_brackets";
-    public static final String KEY_PREF_FILTERTRIVIALS_SWITCH = "switch_filter_trivials";
-
 
 
     @Override

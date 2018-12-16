@@ -48,15 +48,6 @@ class Hectoc{
 
     }
 
-    /**
-     *
-     * @param switch_filter_brackets  Filtert Klammern raus die keine neue Loesung bilden
-     * @param switch_filter_trivials  Filtert Loesungen die sich "trivial" aus anderen ergeben
-     */
-    public void setFilterOptions(Boolean switch_filter_brackets,Boolean switch_filter_trivials){
-
-    }
-
 
     /**
      *  Gibt die Loesungen zuroeck.

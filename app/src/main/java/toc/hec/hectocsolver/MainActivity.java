@@ -120,8 +120,6 @@ public class MainActivity extends AppCompatActivity
         final Boolean switch_division = sharedPref.getBoolean(SettingsActivity.KEY_PREF_DIVISION_SWITCH, false);
         final Boolean switch_power = sharedPref.getBoolean(SettingsActivity.KEY_PREF_POWER_SWITCH, false);
         final Boolean switch_brackets = sharedPref.getBoolean(SettingsActivity.KEY_PREF_BRACKETS_SWITCH, false);
-        final Boolean switch_filter_brackets = sharedPref.getBoolean(SettingsActivity.KEY_PREF_FILTERBRACKETS_SWITCH, false);
-        final Boolean switch_filter_trivials = sharedPref.getBoolean(SettingsActivity.KEY_PREF_FILTERTRIVIALS_SWITCH, false);
 
         //Problem(Zahlen) abholen
         final List<String> problem = getProblem();
@@ -131,7 +129,6 @@ public class MainActivity extends AppCompatActivity
             public void run()
             {
                 myHecToc.setSolverOptions(switch_multiplication,switch_division,switch_power,switch_brackets);
-                myHecToc.setFilterOptions(switch_filter_brackets,switch_filter_trivials);
                 myHecToc.solve(problem);
             }//run
         }).start();  //WorkerThread start
@@ -159,10 +156,6 @@ public class MainActivity extends AppCompatActivity
                             ///Text (Toast) ausgeben
                             String text = String.valueOf(solutions.size()) + " solutions found";
                             Toast.makeText(MainActivity.this, text, Toast.LENGTH_SHORT).show();
-
-                            //Anzeigen
-
-
                         }
                     }//run*/
                 });//rvSolutions.post
