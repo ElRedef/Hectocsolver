@@ -247,18 +247,17 @@ public class MainActivity extends AppCompatActivity
                         //Progress Bar setzen
                         progressBar.setProgress(progress);
 
-                        if(finished) {
-
-                            //Liste updaten
-                            for(Hectoc h: hectocList) {
-                                ArrayList<Solution> sol = h.getSolutions();
-                                for( Solution s: sol) {
-                                    solutions.add(s);
-                                }
+                        //Liste updaten
+                        for(Hectoc h: hectocList) {
+                            ArrayList<Solution> sol = h.getSolutions();
+                            for( Solution s: sol) {
+                                if(!solutions.contains(s)) solutions.add(s);
                             }
-                            adapter.updateSolutions(solutions);
+                        }
+                        adapter.updateSolutions(solutions);
 
-                            ///Text (Toast) ausgeben
+                        ///Text (Toast) ausgeben
+                        if(finished) {
                             double runtime = (System.currentTimeMillis() - zstVorher)/1000.0;
                             FinalToast(solutions.size(), runtime,"Parallel: ");
                         }
