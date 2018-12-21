@@ -170,8 +170,7 @@ public class MainActivity extends AppCompatActivity
                         if(progress==100) {
                             ///Text (Toast) ausgeben
                             final long zstNacher = System.currentTimeMillis();
-                            String text = "Seriell: " + String.valueOf(solutions.size()) + " solutions found in " + ((zstNacher-zstVorher)/1000.0) + " s";
-                            Toast.makeText(MainActivity.this, text, Toast.LENGTH_SHORT).show();
+                            FinalToast((zstNacher - zstVorher)/1000, "Seriell: ");
                         }
                     }//run*/
                 });//rvSolutions.post
@@ -241,8 +240,7 @@ public class MainActivity extends AppCompatActivity
                         if(progress==100) {
                             ///Text (Toast) ausgeben
                             final long zstNacher = System.currentTimeMillis();
-                            String text = "Parallel: " + String.valueOf(solutions.size()) + " solutions found in " + ((zstNacher-zstVorher)/1000.0) + " s";
-                            Toast.makeText(MainActivity.this, text, Toast.LENGTH_SHORT).show();
+                            FinalToast((zstNacher - zstVorher)/1000, "Para: ");
 
                             for(Hectoc h: hectocList) {
                                 ArrayList<Solution> sol = h.getSolutions();
@@ -259,6 +257,12 @@ public class MainActivity extends AppCompatActivity
 
 
     }//solveHectoc
+
+
+    private void FinalToast(long runtime,  String solverName) {
+        String text = solverName + String.valueOf(solutions.size()) + " solutions found in " + (runtime) + " s";
+        Toast.makeText(MainActivity.this, text, Toast.LENGTH_SHORT).show();
+    }
 
 
     /**
