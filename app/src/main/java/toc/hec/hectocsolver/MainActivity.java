@@ -169,8 +169,8 @@ public class MainActivity extends AppCompatActivity
 
                         if(progress==100) {
                             ///Text (Toast) ausgeben
-                            final long zstNacher = System.currentTimeMillis();
-                            FinalToast((zstNacher - zstVorher)/1000, "Seriell: ");
+                            double runtime = (System.currentTimeMillis() - zstVorher)/1000.0;
+                            FinalToast(solutions.size(),runtime, "Seriell: ");
                         }
                     }//run*/
                 });//rvSolutions.post
@@ -223,24 +223,33 @@ public class MainActivity extends AppCompatActivity
         handler.postDelayed(new Runnable() {
             @Override
             public void run() {
-                final Hectoc myHecToc = hectocList.get(0);
-                final int progress =myHecToc.getProgress();
+                //Fortschritt auslesen und durchschnitt ausrechnen
+                int addedProgress=0;
+                int p;
+                Boolean fin = true;
+                for(Hectoc h: hectocList)
+                {
+                    p = h.getProgress();
+                    if(p!=100) fin=false;
+                    addedProgress +=p;
+                }
+                final int progress =addedProgress/hectocList.size();
+                final Boolean finished = fin;
 
 
                 //wenn noch nicht fertig (=99%) dann nochmal starten
-                if(progress<=99)  handler.postDelayed(this, 100); //in 100 Milisekunden erneut starten
+                if(finished!= true)  handler.postDelayed(this, 100); //in 100 Milisekunden erneut starten
 
                 //Timer stoppen und Fortschritt auf 100% stellen
                 //Ergebnis schreiben
                 rvSolutions.post(new Runnable() {
                     public void run() {
+                        //Progress Bar setzen
                         progressBar.setProgress(progress);
 
-                        if(progress==100) {
-                            ///Text (Toast) ausgeben
-                            final long zstNacher = System.currentTimeMillis();
-                            FinalToast((zstNacher - zstVorher)/1000, "Para: ");
+                        if(finished) {
 
+                            //Liste updaten
                             for(Hectoc h: hectocList) {
                                 ArrayList<Solution> sol = h.getSolutions();
                                 for( Solution s: sol) {
@@ -248,6 +257,10 @@ public class MainActivity extends AppCompatActivity
                                 }
                             }
                             adapter.updateSolutions(solutions);
+
+                            ///Text (Toast) ausgeben
+                            double runtime = (System.currentTimeMillis() - zstVorher)/1000.0;
+                            FinalToast(solutions.size(), runtime,"Parallel: ");
                         }
                     }//run*/
                 });//rvSolutions.post
@@ -258,8 +271,8 @@ public class MainActivity extends AppCompatActivity
     }//solveHectoc
 
 
-    private void FinalToast(long runtime,  String solverName) {
-        String text = solverName + String.valueOf(solutions.size()) + " solutions found in " + (runtime) + " s";
+    private void FinalToast(int numberOfSolutions, double runtime,  String solverName) {
+        String text = solverName + String.valueOf(numberOfSolutions) + " solutions found in " + runtime + " s";
         Toast.makeText(MainActivity.this, text, Toast.LENGTH_SHORT).show();
     }
 
