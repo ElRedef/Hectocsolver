@@ -32,6 +32,9 @@ class Hectoc extends  Thread
     }
 
 
+
+
+
 	/**
      *  Stellt ein welche Zeichen fuer die Loesung verwendet werden sollen
      * @param switch_multiplication Soll eine Multiplikation verwendet werden
@@ -41,17 +44,23 @@ class Hectoc extends  Thread
      */
     public void setSolverOptions(Boolean switch_multiplication, Boolean switch_division, Boolean switch_power, Boolean switch_brackets)
     {
-        signs = new ArrayList();
-        signs.add("");
-        signs.add("+");
-        signs.add("-");
-
-        if(switch_multiplication) signs.add("*");
-        if(switch_division) signs.add("/");
-        if(switch_power) signs.add("^");
+        signs = getSignsFromSettings(switch_multiplication, switch_division, switch_power);
 
         use_brackets = switch_brackets;
 
+    }
+
+    public static List<String> getSignsFromSettings(Boolean switch_multiplication, Boolean switch_division, Boolean switch_power) {
+        List<String> mySigns = new ArrayList();
+        mySigns.add("");
+        mySigns.add("+");
+        mySigns.add("-");
+
+        if(switch_multiplication) mySigns.add("*");
+        if(switch_division) mySigns.add("/");
+        if(switch_power) mySigns.add("^");
+
+        return mySigns;
     }
 
     public List<String> getSigns(){
@@ -418,37 +427,6 @@ class Hectoc extends  Thread
         //System.out.println("Versuche: "+ Integer.toString(tries));
     }
 
-
-
-
-
-
-    public void solve_one_old(String s0, List<String> problem){
-        List<String> proposal = Arrays.asList( "", "","","","");
-
-
-        proposal.set(0, s0);
-        for(String s1: signs){
-            proposal.set(1, s1);
-            for(String s2: signs){
-                proposal.set(2, s2);
-                for(String s3: signs){
-                    proposal.set(3, s3);
-                    for(String s4: signs){
-                        proposal.set(4, s4);
-                        tries = tries +1;
-                        if(use_brackets){
-                            solveProposal_brackets_fast(problem, proposal);
-                        }
-                        else{
-                            solveProposal_brackets_no(problem, proposal);
-                        }
-                    }
-                }
-            }
-        }
-
-    }
 
 
 }

@@ -203,12 +203,11 @@ public class MainActivity extends AppCompatActivity
         //Problem(Zahlen) abholen
         final List<String> problem = getProblem();
 
-        //Worker Thread anlegen und Loesen
-        final Hectoc myHecToc = new Hectoc();
-        myHecToc.setSolverOptions(switch_multiplication, switch_division, switch_power, switch_brackets);
-        List<String> signs = myHecToc.getSigns();
-        final List<Hectoc> hectocList = new ArrayList();
+        //Liste der zu verwendenten Zeichen abholen
+        List<String> signs = Hectoc.getSignsFromSettings(switch_multiplication, switch_division, switch_power);
 
+        //Parallele Solver starten
+        final List<Hectoc> hectocList = new ArrayList();
         for(String sign: signs) {
             final Hectoc h = new Hectoc();
             hectocList.add(h);
