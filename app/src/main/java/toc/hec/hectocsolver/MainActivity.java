@@ -127,6 +127,8 @@ public class MainActivity extends AppCompatActivity
                  @Override
                  public void onClick(DialogInterface dialog, int which) {
                      //Toast.makeText(MainActivity.this, "No", Toast.LENGTH_SHORT).show();
+                     //Keyboard schliessen
+                     hideKeyboard(MainActivity.this);
                  }
              });
 
@@ -134,6 +136,8 @@ public class MainActivity extends AppCompatActivity
              alert.show();
 
          }
+         else Clear();
+
          return true;
     }
 
@@ -239,7 +243,6 @@ public class MainActivity extends AppCompatActivity
         isInterrupted = false;
 
         final long zstVorher =System.currentTimeMillis();
-        progressBar.setProgress(3);
 
         //Keyboard schliessen
         hideKeyboard(this);
@@ -275,11 +278,8 @@ public class MainActivity extends AppCompatActivity
             @Override
             public void run() {
                 if(isInterrupted){
-                    progressBar.setProgress(0);
-                    solutions.clear();
-                    adapter.updateSolutions(solutions);
-                    txtHectocEntry.setText("");
-                    Toast.makeText(MainActivity.this, "Calcualtion stopped", Toast.LENGTH_SHORT).show();
+                    Clear();
+                    Toast.makeText(MainActivity.this, "Calculation stopped", Toast.LENGTH_SHORT).show();
                     return;
                 }
 
@@ -329,6 +329,13 @@ public class MainActivity extends AppCompatActivity
 
 
     }//solveHectoc
+
+    private void Clear() {
+        progressBar.setProgress(0);
+        solutions.clear();
+        adapter.updateSolutions(solutions);
+        txtHectocEntry.setText("");
+    }
 
 
     private void FinalToast(int numberOfSolutions, double runtime,  String solverName) {
