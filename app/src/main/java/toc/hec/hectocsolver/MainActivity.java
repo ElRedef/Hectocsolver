@@ -213,7 +213,7 @@ public class MainActivity extends AppCompatActivity
             hectocList.add(h);
             h.setSolverOptions(switch_multiplication, switch_division, switch_power, switch_brackets);
             h.setProblem(problem);
-            h.setSingleSign(sign);
+            h.setFixedSignForParallel(sign);
             h.start();  //startet den Thread parallel
         }
 

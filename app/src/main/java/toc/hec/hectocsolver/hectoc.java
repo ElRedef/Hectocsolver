@@ -1,8 +1,6 @@
-
 package toc.hec.hectocsolver;
 
 import java.util.*;
-
 
 
 /**
@@ -13,7 +11,7 @@ class Hectoc extends  Thread
 
     private ArrayList<Solution> solutions = new ArrayList<Solution>();  //hier werden die Loesungen gespeichert
     private List<String> signs;    //Diese zeichen werden iteriert
-    private String mySingleSign;   //Dieses Zeichen wird beim parallel Processing als erstes Zeichen gefixt
+    private String parallelFirstFixedSign;   //Dieses Zeichen wird beim parallel Processing als erstes Zeichen gefixt
     private List<String> problem; //Dies sind die 6 Zahlen die geloest werden sollen
     private List<List> bracket_list_o = new ArrayList<List>();  // alle Moeglichkeiten offener Klammern
     private List<List> bracket_list_c = new ArrayList<List>();  //alle Moeglichkeiten geschlossener Klammern
@@ -21,7 +19,11 @@ class Hectoc extends  Thread
     private Boolean use_brackets; //wenn true werden die Klammern ausprobiert
     private Boolean isRunning; //Rechnet (true) oder ist beendet
 
+    
 
+    /**
+     * Konstruktor
+     */
     public Hectoc()
     {
         build_bracket_list();
@@ -61,10 +63,11 @@ class Hectoc extends  Thread
 
     /**
      * Setzt das Zeichen das fuer die erste Stelle beim "Multiprocessing' gesetzt ist
-     * @param SingleSign Zeichen an der ersten Stelle
+     * @param fixedSign Zeichen an der ersten Stelle
      */
-    public void setSingleSign(String SingleSign){
-        mySingleSign = SingleSign;
+    public void setFixedSignForParallel(String fixedSign)
+    {
+        parallelFirstFixedSign = fixedSign;
     }
 
 
@@ -110,7 +113,8 @@ class Hectoc extends  Thread
      *  Gibt den aktuellen Fortschritt beim loesen zurueck
      * @return Fortschritt in Prozent
      */
-    public int getProgress(){
+    public int getProgress()
+    {
         double maxval = Math.pow(signs.size(),5);
 
         double retval = 100.0 *(double) tries;
@@ -412,7 +416,7 @@ class Hectoc extends  Thread
 
 
     /**
-     * Loest mit einem fixen Zeichen (mySingleSign) an der ersten Stelle
+     * Loest mit einem fixen Zeichen (parallelFirstFixedSign) an der ersten Stelle
      */
     public void solve_one(){
         solutions.clear();
@@ -420,7 +424,7 @@ class Hectoc extends  Thread
         List<String> proposal = Arrays.asList( "", "","","","");
 
         //for(String s0: signs){
-            proposal.set(0, mySingleSign);
+            proposal.set(0, parallelFirstFixedSign);
             for(String s1: signs){
                 proposal.set(1, s1);
                 for(String s2: signs){
