@@ -38,6 +38,17 @@ public class MainActivity extends AppCompatActivity
     private boolean isRunning;
     private boolean isInterrupted;
 
+
+
+/**************************************************************************************************
+ *
+ *
+ * GUI
+ *
+ *
+ *
+ **************************************************************************************************/
+
     /**
      * On create
      */
@@ -49,15 +60,14 @@ public class MainActivity extends AppCompatActivity
         setSupportActionBar(toolbar);
 
         txtHectocEntry =  findViewById(R.id.NumberInput);
-        txtHectocEntry.addTextChangedListener(new TextWatcher() {
+        txtHectocEntry.addTextChangedListener(new TextWatcher()
+        {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-
             }
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-
             }
 
             @Override
@@ -77,7 +87,6 @@ public class MainActivity extends AppCompatActivity
         txtHectocEntry.setOnClickListener(new View.OnClickListener() {
           @Override
           public void onClick(View v) {
-              //Toast.makeText(MainActivity.this, "jetzt", Toast.LENGTH_SHORT).show();
               AskBeforeAbort();
           }
         });
@@ -103,30 +112,30 @@ public class MainActivity extends AppCompatActivity
    }//on create
 
 
-
-    private boolean AskBeforeAbort()
+    /**
+     * Wird aufgerufen wenn ins Eingebefeld geklickt wurde
+     */
+    private void AskBeforeAbort()
     {
-         if(isRunning) {
+         if(isRunning) { //wenn gerade gerechnet wird abfragen ob abgebrochen werden soll
              AlertDialog.Builder builder = new AlertDialog.Builder(MainActivity.this);
              builder.setMessage("Do you want to stop the actual calculation?");
              builder.setTitle("Stop");
 
              builder.setCancelable(false);
-             builder.setPositiveButton("Yes", new DialogInterface.OnClickListener() {
-
-                 @Override
+             builder.setPositiveButton("Yes", new DialogInterface.OnClickListener()
+             {
+                @Override
                  public void onClick(DialogInterface dialog, int which) {
-                     //Toast.makeText(MainActivity.this, "Ja", Toast.LENGTH_SHORT).show();
-                     isInterrupted=true;
-
+                    Clear();
+                    isInterrupted=true; //Beendet den Timer
                  }
              });
 
-             builder.setNegativeButton("No", new DialogInterface.OnClickListener() {
-
-                 @Override
+             builder.setNegativeButton("No", new DialogInterface.OnClickListener()
+             {
+                @Override
                  public void onClick(DialogInterface dialog, int which) {
-                     //Toast.makeText(MainActivity.this, "No", Toast.LENGTH_SHORT).show();
                      //Keyboard schliessen
                      hideKeyboard(MainActivity.this);
                  }
@@ -136,12 +145,14 @@ public class MainActivity extends AppCompatActivity
              alert.show();
 
          }
-         else Clear();
+         else Clear();//wenn nichts laeuf alles loeschen
 
-         return true;
     }
 
-
+    /**
+     * Liest das Problem aus
+     * @return
+     */
     private List<String> getProblem() {
         //Array aus Text generieren
         final Editable s = txtHectocEntry.getText();
@@ -152,133 +163,6 @@ public class MainActivity extends AppCompatActivity
         String s5 = String.valueOf(s.charAt(4));
         String s6 = String.valueOf(s.charAt(5));
         return Arrays.asList(s1,s2,s3,s4,s5,s6);
-    }
-
-
-    private void  solveHectoc()
-    {
-        solveHectoc_parallel();
-
-    }
-
-
-    /**
-     *  Liest die Daten aus dem Feld, startet einen neuen Thread und loest das raetsel
-     */
-    private void solveHectoc_parallel()
-    {
-        isRunning = true;
-        isInterrupted = false;
-
-        final long zstVorher =System.currentTimeMillis();
-
-        //Keyboard schliessen
-        hideKeyboard(this);
-
-        //Settings auslesen
-        SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(this);
-        final Boolean switch_multiplication = sharedPref.getBoolean(SettingsActivity.KEY_PREF_MULTIPLICATION_SWITCH, false);
-        final Boolean switch_division = sharedPref.getBoolean(SettingsActivity.KEY_PREF_DIVISION_SWITCH, false);
-        final Boolean switch_power = sharedPref.getBoolean(SettingsActivity.KEY_PREF_POWER_SWITCH, false);
-        final Boolean switch_brackets = sharedPref.getBoolean(SettingsActivity.KEY_PREF_BRACKETS_SWITCH, false);
-
-        //Problem(Zahlen) abholen
-        final List<String> problem = getProblem();
-
-        //Liste der zu verwendenten Zeichen abholen
-        List<String> signs = Hectoc.getSignsFromSettings(switch_multiplication, switch_division, switch_power);
-
-        //Parallele Solver starten
-        final List<Hectoc> hectocList = new ArrayList();
-        for(String sign: signs) {
-            final Hectoc h = new Hectoc();
-            hectocList.add(h);
-            h.setSolverOptions(switch_multiplication, switch_division, switch_power, switch_brackets);
-            h.setProblem(problem);
-            h.setFixedSignForParallel(sign);
-            h.start();  //startet den Thread parallel
-        }
-
-
-        //Timer thread der den Fortschritt anzeigt
-        final Handler handler = new Handler();
-        handler.postDelayed(new Runnable() {
-            @Override
-            public void run() {
-                if(isInterrupted){
-                    Clear();
-                    Toast.makeText(MainActivity.this, "Calculation stopped", Toast.LENGTH_SHORT).show();
-                    return;
-                }
-
-                //Fortschritt auslesen und durchschnitt ausrechnen
-                int addedProgress=0;
-                int p;
-                Boolean fin = true;
-                for(Hectoc h: hectocList)
-                {
-                    p = h.getProgress();
-                    if(p!=100) fin=false;
-                    addedProgress +=p;
-                }
-                final int progress =addedProgress/hectocList.size();
-                final Boolean finished = fin;
-
-
-                //wenn noch nicht fertig (=99%) dann nochmal starten
-                if(finished!= true)  handler.postDelayed(this, 500); //in x Milisekunden erneut starten
-                else isRunning = false;
-
-                //Timer stoppen und Fortschritt auf 100% stellen
-                //Ergebnis schreiben
-                rvSolutions.post(new Runnable() {
-                    public void run() {
-                        //Progress Bar setzen
-                        progressBar.setProgress(progress);
-
-                        //Liste updaten
-                        for(Hectoc h: hectocList) {
-                            ArrayList<Solution> sol = h.getSolutions();
-                            for( Solution s: sol) {
-                                if(!solutions.contains(s)) solutions.add(s);
-                            }
-                        }
-                        adapter.updateSolutions(solutions);
-
-                        ///Text (Toast) ausgeben
-                        if(finished) {
-                            double runtime = (System.currentTimeMillis() - zstVorher)/1000.0;
-                            FinalToast(solutions.size(), runtime);
-                        }
-                    }//run*/
-                });//rvSolutions.post
-            }//run (timer)
-        }, 1000);
-
-
-    }//solveHectoc
-
-    private void Clear() {
-        progressBar.setProgress(0);
-        solutions.clear();
-        adapter.updateSolutions(solutions);
-        txtHectocEntry.setText("");
-    }
-
-
-    private void FinalToast(int numberOfSolutions, double runtime) {
-        String text;
-
-        if(numberOfSolutions==0){
-            text = " Sorry, no solution found in " + runtime + " s";
-        }
-        else if (numberOfSolutions ==1){
-            text = " One solution found in " + runtime + " s";
-        }
-        else {
-            text = String.valueOf(numberOfSolutions) + " solutions found in " + runtime + " s";
-        }
-        Toast.makeText(MainActivity.this, text, Toast.LENGTH_SHORT).show();
     }
 
 
@@ -296,7 +180,7 @@ public class MainActivity extends AppCompatActivity
         if (id == R.id.action_settings) {
             Intent intent = new Intent(this, SettingsActivity.class);
             startActivity(intent);
-             return true;
+            return true;
         }
 
         return super.onOptionsItemSelected(item);
@@ -327,6 +211,158 @@ public class MainActivity extends AppCompatActivity
         }
         imm.hideSoftInputFromWindow(view.getWindowToken(), 0);
     }
+
+
+    /**
+     * Loescht alles und faengt von vorne an
+     */
+    private void Clear()
+    {
+        progressBar.setProgress(0);
+        solutions.clear();
+        adapter.updateSolutions(solutions);
+        txtHectocEntry.setText("");
+    }
+
+
+/**************************************************************************************************
+ *
+ *
+ * ALLES WAS ZUM LOESEN NOTWENDIG IST
+ *
+ *
+ *
+ **************************************************************************************************/
+
+    /**
+     *  Loest das Raetsel
+     */
+    private void solveHectoc()
+    {
+        //Startzeit speichern
+        final long zstVorher =System.currentTimeMillis();
+
+        //Flags setzen
+        isRunning = true;
+        isInterrupted = false;
+
+        //Keyboard schliessen
+        hideKeyboard(this);
+
+        //Settings auslesen
+        SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(this);
+        final Boolean switch_multiplication = sharedPref.getBoolean(SettingsActivity.KEY_PREF_MULTIPLICATION_SWITCH, false);
+        final Boolean switch_division = sharedPref.getBoolean(SettingsActivity.KEY_PREF_DIVISION_SWITCH, false);
+        final Boolean switch_power = sharedPref.getBoolean(SettingsActivity.KEY_PREF_POWER_SWITCH, false);
+        final Boolean switch_brackets = sharedPref.getBoolean(SettingsActivity.KEY_PREF_BRACKETS_SWITCH, false);
+
+        //Problem(Zahlen) abholen
+        final List<String> problem = getProblem();
+
+        //Liste der zu verwendenten Zeichen abholen
+        List<String> signs = Hectoc.getSignsFromSettings(switch_multiplication, switch_division, switch_power);
+
+        //Parallele Solver starten
+        final List<Hectoc> hectocList = new ArrayList();
+        for(String sign: signs) {
+            final Hectoc h = new Hectoc();
+            hectocList.add(h);
+            h.setSolverOptions(switch_multiplication, switch_division, switch_power, switch_brackets);
+            h.setProblem(problem);
+            h.setFixedSignForParallel(sign);
+            h.start();  //startet den Thread parallel
+        }
+
+        //Timer fuer die Anzeige starten
+        startTimerThread(zstVorher, hectocList);
+
+    }//solveHectoc
+
+
+
+    /**
+     * Timerthread der das GUI aktualisiert
+     */
+    private void startTimerThread(final long zstVorher, final List<Hectoc> hectocList)
+    {
+        final Handler handler = new Handler();
+        handler.postDelayed(new Runnable()
+        {
+            @Override
+            public void run() {
+                if(isInterrupted){ //wenn durch einen klick ins Zahlenfeld abgebrochen wurde
+                    Clear();
+                    Toast.makeText(MainActivity.this, "Calculation stopped", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                //Fortschritt auslesen und Durchschnitt ausrechnen
+                int addedProgress=0;
+                Boolean fin = true; //zeigt an ob abgebrochen werden soll
+                for(Hectoc h: hectocList)
+                {
+                    int p = h.getProgress();
+                    if(p!=100) fin=false;
+                    addedProgress +=p;
+                }
+                final int progress =addedProgress/hectocList.size();
+                final Boolean finished = fin;
+
+                //Timer stoppen und Fortschritt auf 100% stellen
+                //Ergebnisse ausgeben
+                rvSolutions.post(new Runnable()
+                {
+                    public void run() {
+                        //Progress Bar setzen
+                        progressBar.setProgress(progress);
+
+                        //Liste updaten
+                        for(Hectoc h: hectocList) {
+                            ArrayList<Solution> sol = h.getSolutions();
+                            for( Solution s: sol) {
+                                if(!solutions.contains(s)) solutions.add(s); //wenn noch nicht in Liste dann dazu fuegen
+                            }
+                        }
+                        adapter.updateSolutions(solutions);
+
+                        ///Text (Toast) ausgeben
+                        if(finished) {
+                            double runtime = (System.currentTimeMillis() - zstVorher)/1000.0;
+                            FinalToast(solutions.size(), runtime);
+                        }
+                    }//run*/
+                });//rvSolutions.post
+
+                //wenn noch nicht fertig (=99%) dann timer nochmal starten
+                if(finished!= true)  handler.postDelayed(this, 500); //in x Milisekunden erneut starten
+                else isRunning = false;
+
+            }//run (timer)
+        }, 1000);
+    }
+
+    /**
+     * Gibt die finale Nachricht aus
+     * @param numberOfSolutions Anzahl gefundener Loesung
+     * @param runtime Wie lange es gebraucht hat die Loesung zu rechnen
+     */
+    private void FinalToast(int numberOfSolutions, double runtime) {
+        String text;
+
+        if(numberOfSolutions==0){
+            text = " Sorry, no solution found in " + runtime + " s";
+        }
+        else if (numberOfSolutions ==1){
+            text = " One solution found in " + runtime + " s";
+        }
+        else {
+            text = String.valueOf(numberOfSolutions) + " solutions found in " + runtime + " s";
+        }
+        Toast.makeText(MainActivity.this, text, Toast.LENGTH_SHORT).show();
+    }
+
+
+
 
 
 }//Main Activity
