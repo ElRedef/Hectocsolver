@@ -101,8 +101,6 @@ class Hectoc extends  Thread
    {
         List<String> o,c;
         int i =0;
-        //List<String> a = Arrays.asList("0","0","0","1","0","0");
-        //List<String> s = Arrays.asList("+","+","+","+","+","+");
 
         List<String> so = Arrays.asList("","(");
         List<String> sc = Arrays.asList("",")");
@@ -190,29 +188,21 @@ class Hectoc extends  Thread
 
 
 
-
-
   /***********************************************************************************************************
  * 
  * HELFERLEIN
  * 
  ***********************************************************************************************************/
-    public void printFormula(List<String>a , List<String> s,List<String>o , List<String> c){
-   
-    /*       if o is None:
-               o = ["","","","","",""]
-   
-           if c is None:
-               c = ["","","","","",""]*/
-   
-        List<String> f = get_formula_from_bracket(a,s,o,c);
+    public void printFormula(List<String>n , List<String> s,List<String>o , List<String> c){
+
+        List<String> f = get_formula_from_bracket(n,s,o,c);
 
         String out = " ";
         for (String ch : f){
             out = out + ch;
         }
         System.out.println(out);
-       }
+    }
 
 
 
@@ -221,8 +211,9 @@ class Hectoc extends  Thread
  * HELFERLEIN
  * 
  ***********************************************************************************************************/
-    private List<String> get_formula_from_bracket(List<String>a , List<String> s,List<String>o , List<String> c){
-        List<String> f = Arrays.asList(o.get(0), a.get(0), c.get(0), s.get(0) , o.get(1), a.get(1), c.get(1) , s.get(1), o.get(2), a.get(2), c.get(2) , s.get(2) , o.get(3), a.get(3), c.get(3) , s.get(3) , o.get(4), a.get(4), c.get(4) , s.get(4) , o.get(5),a.get(5), c.get(5));
+
+    private List<String> get_formula_from_bracket(List<String>n , List<String> s,List<String>o , List<String> c){
+        List<String> f = Arrays.asList(o.get(0), n.get(0), c.get(0), s.get(0) , o.get(1), n.get(1), c.get(1) , s.get(1), o.get(2), n.get(2), c.get(2) , s.get(2) , o.get(3), n.get(3), c.get(3) , s.get(3) , o.get(4), n.get(4), c.get(4) , s.get(4) , o.get(5),n.get(5), c.get(5));
         
         List<String> f_new = new ArrayList(f); //In neue Liste kopieren damit diese modifiziert werden kann
         
@@ -230,15 +221,11 @@ class Hectoc extends  Thread
     }
     
     
-    private int process_bracket_proposal(List<String>a , List<String> s,List<String>o , List<String> c,Double[] ret_val){
+    private int process_bracket_proposal(List<String>n , List<String> s,List<String>o , List<String> c,Double[] ret_val){
         
         Formula form = new Formula();
 
-        List<String> f = get_formula_from_bracket(a,s,o,c);
-
-        //System.out.println(f);
-        //print(o)
-        //print(c)
+        List<String> f = get_formula_from_bracket(n,s,o,c);
 
         form.set_formula(f);
         int ret = form.solve();
@@ -252,41 +239,37 @@ class Hectoc extends  Thread
         }
     }
 
-
-    private String formatProposal(List<String>a , List<String> s,List<String>o , List<String> c){
- 
+    /**
+     *  Formatiert für diue Ausgabe
+     * @param n Numbers
+     * @param s Signs
+     * @param o Open Brackets
+     * @param c Closed Brackets
+     * @return
+     */
+    private String formatProposal(List<String>n , List<String> s,List<String>o , List<String> c)
+    {
         String out = new String();
-
-        /*for(int i =0;i<5;i++){
-            out = out + a.get(i);
-            if(s.get(i)!=""){
-                out = out +" " +s.get(i)+ " ";
-            }
-        }
-        out = out + a.get(5);*/
-
-        List<String> f = get_formula_from_bracket(a, s, o, c);
+        List<String> f = get_formula_from_bracket(n, s, o, c);
 
         for(int i =0; i<f.size();i++)
         {
             out = out + f.get(i);
-
         }
-
         return out;
     }
 
 
      /**
      * Fuegt eine neue Loesung der Liste hinzu
-     * @param a Zahlen
+     * @param n Zahlen
      * @param s Zeichen
      * @param o Offene Klammern
      * @param c Geschlossene Klammern
      */
-    private void addSolution(List<String>a , List<String> s,List<String>o , List<String> c)  {
+    private void addSolution(List<String>n , List<String> s,List<String>o , List<String> c)  {
         //printFormula(a,s,o,c);
-        String sol = formatProposal(a,s,o,c);
+        String sol = formatProposal(n,s,o,c);
         solutions.add( new Solution(sol));
     }
   
@@ -297,7 +280,14 @@ class Hectoc extends  Thread
  * SOLVER
  * 
  ***********************************************************************************************************/
-    private int solveProposal_brackets_no(List<String>a , List<String> s)
+
+    /**
+     * Probiert (ohne Klammern) ob die Loesung = 199 ust
+     * @param n Zahlen: Das zu loesende Problem
+     * @param s Zeichen: Due durchzuprobierenden Zahlen
+     * @return
+     */
+    private int solveProposal_brackets_no(List<String>n , List<String> s)
     {
         List<String> o = Arrays.asList("","","","","","");
         List<String> c = Arrays.asList("","","","","","");
@@ -305,38 +295,40 @@ class Hectoc extends  Thread
         ret_val[0] = 0.0;
         int ret = 0;
 
-        ret = process_bracket_proposal(a,s,o,c,ret_val);
+        ret = process_bracket_proposal(n,s,o,c,ret_val);
         if ((ret == 0 ) & (ret_val[0] == 100)){
-            addSolution(a, s, o, c);
+            addSolution(n, s, o, c);
         }
         return ret;
-
     }
 
-
-    private int solveProposal_brackets_fast(List<String>a , List<String> s){
+    /**
+     * Probiert alle sinvollen Klammerkombinationen durch
+     * @param n Zahlen: Das zu loesende Problem
+     * @param s Zeichen: Due durchzuprobierenden Zahlen
+     * @return
+     */
+    private int solveProposal_brackets_fast(List<String>n , List<String> s){
         Double ret_val[] = new Double[1];
         ret_val[0] = 0.0;
-        int ret = 0;
-        int i;
+        int ret,i;
     
-        //for i in range(0,len(self.bracket_list_o)): # Alle Klammerkombinationen durchprobieren
-        for (i = 0 ; i< bracket_list_o.size(); i++)
-        {
-
-            ret = process_bracket_proposal(a,s,bracket_list_o.get(i),bracket_list_c.get(i),ret_val);
+        // Alle Klammerkombinationen durchprobieren
+        for (i = 0 ; i< bracket_list_o.size(); i++) {
+            ret = process_bracket_proposal(n,s,bracket_list_o.get(i),bracket_list_c.get(i),ret_val);
             if ((ret == 0 ) & (ret_val[0] == 100)){
-                addSolution(a,s,bracket_list_o.get(i),bracket_list_c.get(i));
+                addSolution(n,s,bracket_list_o.get(i),bracket_list_c.get(i));
                 return 0;
             }
-          
         }
         return 1;
-
     }
 
 
-
+/***********************************************************************************************************
+ *  SeriellProzessing
+ *  Loest einmal das Problem
+ ***********************************************************************************************************/
     public int solve(){
         solutions.clear();
         isRunning = true;
@@ -375,30 +367,36 @@ class Hectoc extends  Thread
 
 
 
-    /***********************************************************************************************************
-     *
-     * Vorbereitungen ParallelProzessing
-     *
-     ***********************************************************************************************************/
+/***********************************************************************************************************
+ *  ParallelProzessing
+ *  Die auesserte "For"-Schleife wird durch ein fests Zeichen (Single Sign) ersetzt.
+ *  Muss um alle Loesungen zu erhalten mehrmaks (parallel) aufgerunfen werden
+ ***********************************************************************************************************/
 
+    /**
+     * Fuer Multuthreading
+     */
     public void run(){
         solve_one();
     }
 
-    private String mySingleSign;
 
+    /**
+     * Setzt das Zeichen das fuer die erste Stelle gesetzt ist
+     * @param SingleSign Zeichen an der ersten Stelle
+     */
     public void setSingleSign(String SingleSign){
         mySingleSign = SingleSign;
     }
+    private String mySingleSign;
 
 
-
-
+    /**
+     * Loest mit einem fixen Zeichen (mySingleSign) an der ersten Stelle
+     */
     public void solve_one(){
         solutions.clear();
         isRunning = true;
-        //Double ret_val[] = new Double[1];
-
         List<String> proposal = Arrays.asList( "", "","","","");
 
         //for(String s0: signs){
