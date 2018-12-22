@@ -292,7 +292,7 @@ public class MainActivity extends AppCompatActivity
             public void run() {
                 if(isInterrupted){ //wenn durch einen klick ins Zahlenfeld abgebrochen wurde
                     Clear();
-                    Toast.makeText(MainActivity.this, "Stopped", Toast.LENGTH_SHORT).show();
+                    //Toast.makeText(MainActivity.this, "Stopped", Toast.LENGTH_SHORT).show();
                     return;
                 }
 
