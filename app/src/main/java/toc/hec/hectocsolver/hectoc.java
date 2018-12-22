@@ -12,27 +12,37 @@ class Hectoc extends  Thread
 {
 
     private ArrayList<Solution> solutions = new ArrayList<Solution>();  //hier werden die Loesungen gespeichert
-    private List<String> signs; //Diese zeichen werden interiert
+    private List<String> signs;    //Diese zeichen werden iteriert
+    private String mySingleSign;   //Dieses Zeichen wird beim parallel Processing als erstes Zeichen gefixt
+    private List<String> problem; //Dies sind die 6 Zahlen die geloest werden sollen
     private List<List> bracket_list_o = new ArrayList<List>();  // alle Moeglichkeiten offener Klammern
     private List<List> bracket_list_c = new ArrayList<List>();  //alle Moeglichkeiten geschlossener Klammern
     private int tries = 0; //Anzahl durchgefuerhter Versuche
-    private Boolean use_brackets;
-    private Boolean isRunning;
-    private List<String> problem;
+    private Boolean use_brackets; //wenn true werden die Klammern ausprobiert
+    private Boolean isRunning; //Rechnet (true) oder ist beendet
 
 
     public Hectoc()
     {
         build_bracket_list();
-
-    }
-
-    public void setProblem(List<String> prob){
-        problem = prob;
     }
 
 
 
+/***********************************************************************************************************
+ *
+ * SETTER
+ *
+ ***********************************************************************************************************/
+
+    /**
+     * Ubergibt das Problem (die 6 Zahlen)
+     * @param Problem (Listem mit den 6 Zahlen
+     */
+    public void setProblem(List<String> Problem)
+    {
+        problem = Problem;
+    }
 
 
 	/**
@@ -45,12 +55,35 @@ class Hectoc extends  Thread
     public void setSolverOptions(Boolean switch_multiplication, Boolean switch_division, Boolean switch_power, Boolean switch_brackets)
     {
         signs = getSignsFromSettings(switch_multiplication, switch_division, switch_power);
-
         use_brackets = switch_brackets;
-
     }
 
-    public static List<String> getSignsFromSettings(Boolean switch_multiplication, Boolean switch_division, Boolean switch_power) {
+
+    /**
+     * Setzt das Zeichen das fuer die erste Stelle beim "Multiprocessing' gesetzt ist
+     * @param SingleSign Zeichen an der ersten Stelle
+     */
+    public void setSingleSign(String SingleSign){
+        mySingleSign = SingleSign;
+    }
+
+
+
+/***********************************************************************************************************
+ *
+ * GETTER
+ *
+ ***********************************************************************************************************/
+
+    /**
+     * Liefert anhand der Settings eine Liste mit den Zeichen mit denen gerechnet wiird
+     * @param switch_multiplication Soll eine Multiplikation verwendet werden
+     * @param switch_division Soll eine Division verwendet werden
+     * @param switch_power Soll die "Hoch" Funktion verwendet werden
+     * @return Liste mit den Zeichen
+     */
+    public static List<String> getSignsFromSettings(Boolean switch_multiplication, Boolean switch_division, Boolean switch_power)
+    {
         List<String> mySigns = new ArrayList();
         mySigns.add("");
         mySigns.add("+");
@@ -63,18 +96,15 @@ class Hectoc extends  Thread
         return mySigns;
     }
 
-    public List<String> getSigns(){
-        return signs;
-    }
-
-
     /**
      *  Gibt die Loesungen zuroeck.
       * @return Alle bekannten Loesungen
      */
-   public ArrayList<Solution> getSolutions(){
+   public ArrayList<Solution> getSolutions()
+   {
        return solutions;
    }
+
 
     /**
      *  Gibt den aktuellen Fortschritt beim loesen zurueck
@@ -379,16 +409,6 @@ class Hectoc extends  Thread
     public void run(){
         solve_one();
     }
-
-
-    /**
-     * Setzt das Zeichen das fuer die erste Stelle gesetzt ist
-     * @param SingleSign Zeichen an der ersten Stelle
-     */
-    public void setSingleSign(String SingleSign){
-        mySingleSign = SingleSign;
-    }
-    private String mySingleSign;
 
 
     /**
