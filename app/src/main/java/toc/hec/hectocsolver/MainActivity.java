@@ -189,6 +189,7 @@ public class MainActivity extends AppCompatActivity
     private void solveHectoc_parallel()
     {
         final long zstVorher =System.currentTimeMillis();
+        progressBar.setProgress(3);
 
         //Keyboard schliessen
         hideKeyboard(this);
@@ -238,7 +239,7 @@ public class MainActivity extends AppCompatActivity
 
 
                 //wenn noch nicht fertig (=99%) dann nochmal starten
-                if(finished!= true)  handler.postDelayed(this, 100); //in 100 Milisekunden erneut starten
+                if(finished!= true)  handler.postDelayed(this, 500); //in x Milisekunden erneut starten
 
                 //Timer stoppen und Fortschritt auf 100% stellen
                 //Ergebnis schreiben
@@ -264,7 +265,7 @@ public class MainActivity extends AppCompatActivity
                     }//run*/
                 });//rvSolutions.post
             }//run (timer)
-        }, 200);
+        }, 1000);
 
 
     }//solveHectoc
