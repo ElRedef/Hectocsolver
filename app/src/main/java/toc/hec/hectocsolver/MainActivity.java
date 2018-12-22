@@ -1,6 +1,8 @@
 package toc.hec.hectocsolver;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
@@ -33,6 +35,8 @@ public class MainActivity extends AppCompatActivity
     private SolutionsAdapter adapter;
     private ProgressBar progressBar;
     private HectocEntryEditText txtHectocEntry;
+    private boolean isRunning;
+    private boolean isInterrupted;
 
     /**
      * On create
@@ -70,6 +74,14 @@ public class MainActivity extends AppCompatActivity
             }
         });
 
+        txtHectocEntry.setOnClickListener(new View.OnClickListener() {
+          @Override
+          public void onClick(View v) {
+              //Toast.makeText(MainActivity.this, "jetzt", Toast.LENGTH_SHORT).show();
+              AskBeforeAbort();
+          }
+        });
+
         //Recyvlerview im Layout finden
         rvSolutions =  findViewById(R.id.rvSolutions);
 
@@ -89,6 +101,41 @@ public class MainActivity extends AppCompatActivity
         PreferenceManager.setDefaultValues(this, R.xml.preferences, false);
 
    }//on create
+
+
+
+    private boolean AskBeforeAbort()
+    {
+         if(isRunning) {
+             AlertDialog.Builder builder = new AlertDialog.Builder(MainActivity.this);
+             builder.setMessage("Do you want to stop the actual calculation?");
+             builder.setTitle("Stop");
+
+             builder.setCancelable(false);
+             builder.setPositiveButton("Yes", new DialogInterface.OnClickListener() {
+
+                 @Override
+                 public void onClick(DialogInterface dialog, int which) {
+                     //Toast.makeText(MainActivity.this, "Ja", Toast.LENGTH_SHORT).show();
+                     isInterrupted=true;
+
+                 }
+             });
+
+             builder.setNegativeButton("No", new DialogInterface.OnClickListener() {
+
+                 @Override
+                 public void onClick(DialogInterface dialog, int which) {
+                     //Toast.makeText(MainActivity.this, "No", Toast.LENGTH_SHORT).show();
+                 }
+             });
+
+             AlertDialog alert = builder.create();
+             alert.show();
+
+         }
+         return true;
+    }
 
 
     private List<String> getProblem() {
@@ -188,6 +235,9 @@ public class MainActivity extends AppCompatActivity
      */
     private void solveHectoc_parallel()
     {
+        isRunning = true;
+        isInterrupted = false;
+
         final long zstVorher =System.currentTimeMillis();
         progressBar.setProgress(3);
 
@@ -224,6 +274,15 @@ public class MainActivity extends AppCompatActivity
         handler.postDelayed(new Runnable() {
             @Override
             public void run() {
+                if(isInterrupted){
+                    progressBar.setProgress(0);
+                    solutions.clear();
+                    adapter.updateSolutions(solutions);
+                    txtHectocEntry.setText("");
+                    Toast.makeText(MainActivity.this, "Calcualtion stopped", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
                 //Fortschritt auslesen und durchschnitt ausrechnen
                 int addedProgress=0;
                 int p;
@@ -240,6 +299,7 @@ public class MainActivity extends AppCompatActivity
 
                 //wenn noch nicht fertig (=99%) dann nochmal starten
                 if(finished!= true)  handler.postDelayed(this, 500); //in x Milisekunden erneut starten
+                else isRunning = false;
 
                 //Timer stoppen und Fortschritt auf 100% stellen
                 //Ergebnis schreiben
