@@ -157,81 +157,9 @@ public class MainActivity extends AppCompatActivity
 
     private void  solveHectoc()
     {
-        SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(this);
-        final Boolean switch_parallel = sharedPref.getBoolean(SettingsActivity.KEY_PREF_PARALLEL_SWITCH, false);
+        solveHectoc_parallel();
 
-        if(switch_parallel) {
-            solveHectoc_parallel();
-        }
-        else solveHectoc_seriell();
     }
-
-
-    /**
-     *  Liest die Daten aus dem Feld, startet einen neuen Thread und loest das raetsel
-     */
-    private void solveHectoc_seriell()
-    {
-        final Hectoc myHecToc = new Hectoc();
-        final long zstVorher =System.currentTimeMillis();
-
-
-        //Keyboard schliessen
-        hideKeyboard(this);
-
-        //Settings auslesen
-        SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(this);
-        final Boolean switch_multiplication = sharedPref.getBoolean(SettingsActivity.KEY_PREF_MULTIPLICATION_SWITCH, false);
-        final Boolean switch_division = sharedPref.getBoolean(SettingsActivity.KEY_PREF_DIVISION_SWITCH, false);
-        final Boolean switch_power = sharedPref.getBoolean(SettingsActivity.KEY_PREF_POWER_SWITCH, false);
-        final Boolean switch_brackets = sharedPref.getBoolean(SettingsActivity.KEY_PREF_BRACKETS_SWITCH, false);
-
-        //Problem(Zahlen) abholen
-        final List<String> problem = getProblem();
-
-        //Worker Thread anlegen und Loesen
-        new Thread(new Runnable() {
-            public void run()
-            {
-                myHecToc.setSolverOptions(switch_multiplication,switch_division,switch_power,switch_brackets);
-                myHecToc.setProblem(problem);
-                myHecToc.solve();
-            }//run
-        }).start();  //WorkerThread start
-
-
-        //Timer thread der den Fortschritt anzeigt
-        final Handler handler = new Handler();
-        handler.postDelayed(new Runnable() {
-            @Override
-            public void run() {
-                final int progress = myHecToc.getProgress();
-
-                //wenn noch nicht fertig (=99%) dann nochmal starten
-                if(progress<=99)  handler.postDelayed(this, 100); //in 100 Milisekunden erneut starten
-
-                //Timer stoppen und Fortschritt auf 100% stellen
-                //Ergebnis schreiben
-                rvSolutions.post(new Runnable() {
-                    public void run() {
-                        progressBar.setProgress(progress);
-                        solutions = myHecToc.getSolutions();
-                        adapter.updateSolutions(solutions);
-
-                        if(progress==100) {
-                            ///Text (Toast) ausgeben
-                            double runtime = (System.currentTimeMillis() - zstVorher)/1000.0;
-                            FinalToast(solutions.size(),runtime);
-                        }
-                    }//run*/
-                });//rvSolutions.post
-            }//run (timer)
-        }, 200);
-
-
-    }//solveHectoc
-
-
 
 
     /**
