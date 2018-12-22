@@ -119,11 +119,11 @@ public class MainActivity extends AppCompatActivity
     {
          if(isRunning) { //wenn gerade gerechnet wird abfragen ob abgebrochen werden soll
              AlertDialog.Builder builder = new AlertDialog.Builder(MainActivity.this);
-             builder.setMessage("Do you want to stop the actual calculation?");
-             builder.setTitle("Stop");
+             //builder.setMessage(R.string.DoYouWantToStop);
+             builder.setTitle(R.string.DoYouWantToStop);
 
              builder.setCancelable(false);
-             builder.setPositiveButton("Yes", new DialogInterface.OnClickListener()
+             builder.setPositiveButton(R.string.Yes, new DialogInterface.OnClickListener()
              {
                 @Override
                  public void onClick(DialogInterface dialog, int which) {
@@ -132,7 +132,7 @@ public class MainActivity extends AppCompatActivity
                  }
              });
 
-             builder.setNegativeButton("No", new DialogInterface.OnClickListener()
+             builder.setNegativeButton(R.string.No, new DialogInterface.OnClickListener()
              {
                 @Override
                  public void onClick(DialogInterface dialog, int which) {
@@ -292,7 +292,7 @@ public class MainActivity extends AppCompatActivity
             public void run() {
                 if(isInterrupted){ //wenn durch einen klick ins Zahlenfeld abgebrochen wurde
                     Clear();
-                    Toast.makeText(MainActivity.this, "Calculation stopped", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(MainActivity.this, "Stopped", Toast.LENGTH_SHORT).show();
                     return;
                 }
 
@@ -350,10 +350,10 @@ public class MainActivity extends AppCompatActivity
         String text;
 
         if(numberOfSolutions==0){
-            text = " Sorry, no solution found in " + runtime + " s";
+            text = "Sorry, no solution found in " + runtime + " s";
         }
         else if (numberOfSolutions ==1){
-            text = " One solution found in " + runtime + " s";
+            text = "One solution found in " + runtime + " s";
         }
         else {
             text = String.valueOf(numberOfSolutions) + " solutions found in " + runtime + " s";
