@@ -18,8 +18,9 @@ class Hectoc extends  Thread
     private int tries = 0; //Anzahl durchgefuerhter Versuche
     private Boolean use_brackets; //wenn true werden die Klammern ausprobiert
     private Boolean isRunning; //Rechnet (true) oder ist beendet
+    private Boolean isParallel = false; //true wenn die parallel Option verwendet wurd
 
-    
+
 
     /**
      * Konstruktor
@@ -115,7 +116,13 @@ class Hectoc extends  Thread
      */
     public int getProgress()
     {
-        double maxval = Math.pow(signs.size(),5);
+        int numOfLoops;
+
+        if(isParallel)  numOfLoops = 4;
+        else numOfLoops = 5;
+
+        
+        double maxval = Math.pow(signs.size(),numOfLoops);
 
         double retval = 100.0 *(double) tries;
         retval = retval / maxval;
@@ -410,7 +417,9 @@ class Hectoc extends  Thread
     /**
      * Fuer Multuthreading
      */
-    public void run(){
+    public void run()
+    {
+        isParallel = true;
         solve_one();
     }
 
