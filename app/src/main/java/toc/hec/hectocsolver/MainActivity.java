@@ -221,7 +221,7 @@ public class MainActivity extends AppCompatActivity
                         if(progress==100) {
                             ///Text (Toast) ausgeben
                             double runtime = (System.currentTimeMillis() - zstVorher)/1000.0;
-                            FinalToast(solutions.size(),runtime, "Seriell: ");
+                            FinalToast(solutions.size(),runtime);
                         }
                     }//run*/
                 });//rvSolutions.post
@@ -320,7 +320,7 @@ public class MainActivity extends AppCompatActivity
                         ///Text (Toast) ausgeben
                         if(finished) {
                             double runtime = (System.currentTimeMillis() - zstVorher)/1000.0;
-                            FinalToast(solutions.size(), runtime,"Parallel: ");
+                            FinalToast(solutions.size(), runtime);
                         }
                     }//run*/
                 });//rvSolutions.post
@@ -338,8 +338,18 @@ public class MainActivity extends AppCompatActivity
     }
 
 
-    private void FinalToast(int numberOfSolutions, double runtime,  String solverName) {
-        String text = solverName + String.valueOf(numberOfSolutions) + " solutions found in " + runtime + " s";
+    private void FinalToast(int numberOfSolutions, double runtime) {
+        String text;
+
+        if(numberOfSolutions==0){
+            text = " Sorry, no solution found in " + runtime + " s";
+        }
+        else if (numberOfSolutions ==1){
+            text = " One solution found in " + runtime + " s";
+        }
+        else {
+            text = String.valueOf(numberOfSolutions) + " solutions found in " + runtime + " s";
+        }
         Toast.makeText(MainActivity.this, text, Toast.LENGTH_SHORT).show();
     }
 
